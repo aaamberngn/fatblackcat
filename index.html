@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOVE</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Courier New", Courier, monospace;
+      background-color: #f8e8ec;
+      background-image:
+        linear-gradient(45deg, #f3d6de 25%, transparent 25%),
+        linear-gradient(-45deg, #f3d6de 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f3d6de 75%),
+        linear-gradient(-45deg, transparent 75%, #f3d6de 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      overflow: hidden;
+    }
+
+    .window {
+      width: 320px;
+      background: #fff7f9;
+      border: 2px solid #d99bb0;
+      box-shadow: 4px 4px 0 rgba(217, 155, 176, 0.45);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .title-bar {
+      background: #f4b8cb;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #d99bb0;
+      font-size: 12px;
+      font-weight: bold;
+      color: #6b3b4c;
+    }
+
+    .win-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win-btn {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #6b3b4c;
+      background: #fff7f9;
+      font-size: 10px;
+      line-height: 10px;
+      text-align: center;
+      color: #6b3b4c;
+    }
+
+    .content {
+      padding: 22px 18px 26px;
+      text-align: center;
+      position: relative;
+      min-height: 250px;
+    }
+
+    .hearts-top {
+      color: #e2557d;
+      font-size: 13px;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+    }
+
+    .question {
+      font-size: 16px;
+      font-weight: bold;
+      color: #5c3a46;
+      margin: 0 0 16px;
+    }
+
+    /* Pixel cat holding a red heart */
+    .pixel-cat {
+      width: 96px;
+      height: 80px;
+      margin: 0 auto 20px;
+      display: grid;
+      grid-template-columns: repeat(12, 8px);
+      grid-template-rows: repeat(10, 8px);
+      justify-content: center;
+    }
+
+    .px-b { background: #232026; }
+    .px-g { background: #4a4450; }
+    .px-p { background: #f7a8be; }
+    .px-r { background: #e63956; }
+    .px-w { background: #ffffff; }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      min-height: 40px;
+    }
+
+    button {
+      font-family: inherit;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 7px 18px;
+      border: 2px solid #6b3b4c;
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #6b3b4c;
+    }
+
+    button:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #6b3b4c;
+    }
+
+    #yesBtn {
+      background: #ffb3c6;
+      color: #4a1f2d;
+    }
+
+    #noBtn {
+      background: #f1e6ea;
+      color: #6b3b4c;
+      transition: transform 0.08s ease;
+    }
+
+    .accepted-msg {
+      display: none;
+      padding-top: 24px;
+      color: #5c3a46;
+    }
+
+    .accepted-msg h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #d6336c;
+    }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <div class="title-bar">
+      <span>Amber's Letter</span>
+      <div class="win-btns">
+        <span class="win-btn">_</span>
+        <span class="win-btn">□</span>
+        <span class="win-btn">×</span>
+      </div>
+    </div>
+
+    <div class="content" id="cardContent">
+      <div class="hearts-top">♥ ♥ ♥</div>
+      <p class="question">Buy me a Porsche?♡</p>
+
+      <!-- 12x10 Pixel Cat -->
+      <div class="pixel-cat" aria-hidden="true">
+        <!-- Row 1 -->
+        <div></div><div class="px-b"></div><div class="px-b"></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="px-b"></div><div class="px-b"></div><div></div>
+        <!-- Row 2 -->
+        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-g"></div><div class="px-b"></div><div></div>
+        <!-- Row 3 -->
+        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div>
+        <!-- Row 4 -->
+        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div>
+        <!-- Row 5 -->
+        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-w"></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-w"></div><div class="px-b"></div><div class="px-g"></div><div class="px-b"></div><div></div>
+        <!-- Row 6 -->
+        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-p"></div><div class="px-p"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div>
+        <!-- Row 7 -->
+        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-r"></div><div class="px-r"></div><div class="px-r"></div><div class="px-r"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div>
+        <!-- Row 8 -->
+        <div></div><div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-r"></div><div class="px-r"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div><div></div>
+        <!-- Row 9 -->
+        <div></div><div></div><div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div><div></div><div></div>
+        <!-- Row 10 -->
+        <div></div><div></div><div></div><div></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div></div><div></div><div></div><div></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="yesBtn" type="button">YES</button>
+        <button id="noBtn" type="button">NO</button>
+      </div>
+    </div>
+
+    <div class="content accepted-msg" id="acceptedMsg">
+      <div class="hearts-top">♥ ♥ ♥ ♥ ♥</div>
+      <h2>Yay!! ♡</h2>
+      <p>I hope you become super rich my dear/ Not for you/ For us!</p>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const cardContent = document.getElementById("cardContent");
+    const acceptedMsg = document.getElementById("acceptedMsg");
+
+    function dodgeButton() {
+      const pad = 20;
+      const maxX = Math.max(pad, window.innerWidth - noBtn.offsetWidth - pad);
+      const maxY = Math.max(pad, window.innerHeight - noBtn.offsetHeight - pad);
+
+      const randomX = Math.floor(Math.random() * (maxX - pad)) + pad;
+      const randomY = Math.floor(Math.random() * (maxY - pad)) + pad;
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+      noBtn.style.zIndex = "50";
+    }
+
+    noBtn.addEventListener("mouseenter", dodgeButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      dodgeButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      noBtn.style.display = "none";
+      cardContent.style.display = "none";
+      acceptedMsg.style.display = "block";
+    });
+  </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Secret Lover ♡</title>
+  <title>ALEX2601978</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
@@ -234,6 +234,27 @@
       transition: transform 0.08s ease;
     }
 
+    /* Nút Back quay về màn hình 2 container */
+    .back-btn {
+      margin-top: 16px;
+      background: #fff7f9;
+      color: #6b3b4c;
+      animation: popIn 0.35s ease backwards;
+    }
+
+    .bday-back-row {
+      margin-top: 10px;
+    }
+
+    .bday-back-row .back-btn {
+      margin-top: 0;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: none; }
+    }
+
     .accepted-msg {
       display: none;
       padding-top: 24px;
@@ -247,30 +268,9 @@
     }
 
     .accepted-msg p {
-      margin: 0 0 16px;
+      margin: 0;
       line-height: 1.6;
       font-size: 14px;
-    }
-
-    .choose-again-link {
-      display: inline-block;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: bold;
-      color: #6b3b4c;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px solid #d498ac;
-      border-radius: 999px;
-      padding: 4px 12px;
-      cursor: pointer;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-      text-decoration: underline;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .choose-again-link:hover {
-      background: #ffffff;
-      transform: scale(1.04);
     }
 
     /* --- 2. BỨC THƯ SINH NHẬT (TỪ CONTAINER 2) --- */
@@ -307,22 +307,40 @@
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      background: #f7cad8;
-      border: 2px solid #e2a4b8;
+      background: #fdf0b8;
+      border: 2px solid #e0b84b;
       border-radius: 6px;
       box-shadow: 0 14px 28px rgba(122, 54, 78, 0.22);
       overflow: hidden;
       cursor: pointer;
     }
 
+    /* Pháo giấy màu sắc phía sau nội dung trang 1 */
+    .confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .confetti-canvas.hidden {
+      opacity: 0;
+    }
+
     .bday-page {
       position: absolute;
       inset: 0;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 22px 18px 48px;
+      padding: 22px 18px 46px;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
@@ -332,78 +350,36 @@
       pointer-events: none;
     }
 
-    /* Pháo giấy màu sắc nền trang 1 */
-    .confetti-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .confetti-piece {
-      position: absolute;
-      border-radius: 2px;
-      opacity: 0.9;
-      animation: confettiSway 3.2s ease-in-out infinite alternate;
-    }
-
-    @keyframes confettiSway {
-      0% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
-      100% { transform: translateY(5px) rotate(calc(var(--rot, 0deg) + 18deg)); }
-    }
-
     #middleFingerCanvas {
-      position: relative;
-      z-index: 1;
-      width: 196px;
-      max-width: 68%;
+      width: 190px;
+      max-width: 70%;
       height: auto;
-      aspect-ratio: 22 / 29;
+      aspect-ratio: 19 / 27;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
-      margin-top: 10px;
-      filter: drop-shadow(0 6px 10px rgba(70, 35, 48, 0.16));
+      margin-top: 8px;
+      filter: drop-shadow(0 6px 8px rgba(120, 48, 70, 0.16));
     }
 
     .bday-script-title {
-      position: relative;
-      z-index: 1;
       font-family: "Pacifico", cursive;
       font-size: 32px;
-      color: #2b2628;
+      color: #000000;
       line-height: 1.15;
-      margin-bottom: 10px;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+      margin-bottom: 14px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .page-counter {
       position: absolute;
-      bottom: 11px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 12px;
       font-weight: bold;
       color: #7d5664;
-      letter-spacing: 0.4px;
-      white-space: nowrap;
-      z-index: 4;
-    }
-
-    .page-counter.reset-action {
-      background: rgba(255, 255, 255, 0.92);
-      color: #b53463;
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1.5px solid #d498ac;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .page-counter.reset-action:hover {
-      background: #ffffff;
-      color: #8f1d47;
+      letter-spacing: 0.5px;
+      z-index: 3;
     }
 
     .nav-arrow-btn {
@@ -434,8 +410,7 @@
 
     /* Trang 2: Thiệp chúc mừng sinh nhật */
     .bday-letter-content {
-      background: rgba(255, 250, 252, 0.92);
-      border: 1.5px dashed #df9db3;
+      background: #ffffff;
       border-radius: 8px;
       padding: 18px 16px;
       width: 100%;
@@ -445,13 +420,13 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      color: #563240;
+      color: #000000;
     }
 
     .bday-letter-content h3 {
       font-family: "Pacifico", cursive;
       font-size: 24px;
-      color: #d6336c;
+      color: #000000;
       margin: 0 0 10px;
     }
 
@@ -469,7 +444,7 @@
     .bday-sign {
       font-weight: bold;
       font-size: 13px;
-      color: #a83860;
+      color: #000000;
     }
 
     .bday-tap-hint {
@@ -479,7 +454,6 @@
       color: #8c4d63;
     }
 
-    /* Hiệu ứng trái tim bay lên (Container 1) */
     .floating-heart {
       position: fixed;
       bottom: -20px;
@@ -494,55 +468,24 @@
       100% { transform: translateY(-105vh) scale(1.4); opacity: 0; }
     }
 
-    /* Hiệu ứng bong bóng đủ màu bay lên (Container 2) */
-    .floating-balloon {
+    /* Bóng bay đủ màu bay lên khi mở container xanh */
+    .balloon {
       position: fixed;
-      bottom: -75px;
-      width: 28px;
-      height: 34px;
-      border-radius: 50% 50% 48% 48%;
+      bottom: -130px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
       pointer-events: none;
       z-index: 100;
-      box-shadow: inset -5px -6px 10px rgba(0, 0, 0, 0.16),
-                  inset 5px 5px 8px rgba(255, 255, 255, 0.55);
-      animation: balloonFloatUp var(--dur, 4.2s) ease-in forwards;
+      filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.12));
+      animation: balloonRise var(--dur, 7s) linear forwards;
     }
 
-    .floating-balloon::before {
-      content: "";
-      position: absolute;
-      bottom: -4px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 6px;
-      height: 5px;
-      background: inherit;
-      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-    }
-
-    .floating-balloon::after {
-      content: "";
-      position: absolute;
-      bottom: -26px;
-      left: 50%;
-      width: 1.5px;
-      height: 22px;
-      background: rgba(95, 75, 85, 0.55);
-    }
-
-    @keyframes balloonFloatUp {
-      0% {
-        transform: translateY(0) translateX(0) rotate(-4deg) scale(0.88);
-        opacity: 0.96;
-      }
-      50% {
-        transform: translateY(-55vh) translateX(var(--sway, 18px)) rotate(5deg) scale(1);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-118vh) translateX(calc(var(--sway, 18px) * -0.7)) rotate(-4deg) scale(1.06);
-        opacity: 0;
-      }
+    @keyframes balloonRise {
+      0%   { transform: translate(0, 0) rotate(-3deg); }
+      25%  { transform: translate(var(--sway), -34vh) rotate(3deg); }
+      50%  { transform: translate(calc(var(--sway) * -1), -68vh) rotate(-3deg); }
+      75%  { transform: translate(var(--sway), -102vh) rotate(3deg); }
+      100% { transform: translate(0, -140vh) rotate(0deg); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -557,20 +500,20 @@
       <!-- Container 1: Đỏ (Lá thư Capybara) -->
       <div class="container-wrapper" id="containerBox1" role="button" tabindex="0" aria-label="Mở container thứ nhất">
         <canvas id="containerCanvas1" class="containerCanvas" width="116" height="96" aria-label="Red Pixel Shipping Container"></canvas>
-        <div class="hint-text">Tap to open ♡</div>
+        <div class="hint-text">ALEX2601997</div>
       </div>
 
       <!-- Container 2: Xanh (Bức thư sinh nhật) -->
       <div class="container-wrapper" id="containerBox2" role="button" tabindex="0" aria-label="Mở container thứ hai">
         <canvas id="containerCanvas2" class="containerCanvas" width="116" height="96" aria-label="Blue Pixel Shipping Container"></canvas>
-        <div class="hint-text bday-hint">Birthday letter 🎂</div>
+        <div class="hint-text bday-hint"> HPBD1812967</div>
       </div>
     </div>
 
-    <!-- Cửa sổ lá thư 1 -->
+<!-- Cửa sổ lá thư 1 -->
     <div class="window" id="letterWindow">
       <div class="title-bar">
-        <span>Secret Lover</span>
+        <span>ALEX2601997</span>
         <div class="win-btns">
           <span class="win-btn">_</span>
           <span class="win-btn">□</span>
@@ -588,25 +531,27 @@
       </div>
       <div class="content accepted-msg" id="acceptedMsg">
         <div class="hearts-top">♥ ♥ ♥ ♥ ♥</div>
-        <h2>Yay!! ♡</h2>
+        <h2>Happy Birthday! ♡</h2>
         <p>
           I hope you become super rich<br>
           Not for you<br>
           For us!
         </p>
-        <button type="button" class="choose-again-link" id="letter1ResetBtn">I want to choose again</button>
+        <button type="button" class="back-btn" id="capyBackBtn">← Back</button>
       </div>
     </div>
 
-    <!-- Bức thư sinh nhật (từ Container 2) -->
+<!-- Bức thư sinh nhật (từ Container 2) -->
     <div class="bday-envelope-wrap" id="bdayEnvelope">
-      <div class="bday-top-badge">Card from The best guy</div>
+      <div class="bday-top-badge">HPBD1812967</div>
 
-      <div class="bday-card-sheet" id="bdayCardSheet" role="button" tabindex="0" aria-label="Nhấn để xem thiệp chúc mừng sinh nhật">
-        <!-- Trang 1: Pháo giấy nền + Ngón giữa pixel + Happy Birthday -->
+      <div class="bday-card-sheet" id="bdayCardSheet" role="button" tabindex="0">
+        <!-- Nền pháo giấy (chỉ hiện ở trang 1) -->
+        <canvas id="confettiCanvas" class="confetti-canvas" width="90" height="120" aria-hidden="true"></canvas>
+
+        <!-- Trang 1: Ngón giữa + Happy Birthday -->
         <div class="bday-page" id="bdayPage1">
-          <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
-          <canvas id="middleFingerCanvas" width="22" height="29" aria-label="Pixel middle finger"></canvas>
+          <canvas id="middleFingerCanvas" width="19" height="27" aria-label="Pixel middle finger"></canvas>
           <div class="bday-script-title">Happy Birthday</div>
         </div>
 
@@ -616,9 +561,17 @@
             <div class="bday-cake-emoji">🎂🎉💖</div>
             <h3>Happy Birthday!</h3>
             <p>
-              Happy birthday A!🎉🎊💀 damn you old ash today. Wishing you good things and hopefully a wife this year. You're too old to be messing around. 🤟🏻
+              Damn you old ash today💀<br>
+              
+              Wishing you good things, good health and a shit ton of money<br>
+              
+              Hopefully you find a wife this year. You're too old to be messing around🤟🏻 <br>
+	     
+              And please, slow down on the drinking bro. Give that beer belly a break, it's growing way too fast 💀<br>
+		
+              Stay blessed. 
             </p>
-            <div class="bday-sign">- Amber ♡</div>
+            <div class="bday-sign">Your number one hater</div>
           </div>
         </div>
 
@@ -627,11 +580,13 @@
         <div class="page-counter" id="pageCounter">Page 1 of 2</div>
       </div>
 
-      <div class="bday-tap-hint" id="bdayTapHint">Ấn tiếp vào bức thư để mở thiệp sinh nhật ♡</div>
+      <div class="bday-back-row">
+        <button type="button" class="back-btn" id="bdayBackBtn" hidden>← Back</button>
+      </div>
     </div>
   </div>
 
-  <script>
+ <script>
     const containersRow = document.getElementById("containersRow");
     const containerBox1 = document.getElementById("containerBox1");
     const containerCanvas1 = document.getElementById("containerCanvas1");
@@ -646,7 +601,7 @@
     const yesBtn = document.getElementById("yesBtn");
     const cardContent = document.getElementById("cardContent");
     const acceptedMsg = document.getElementById("acceptedMsg");
-    const letter1ResetBtn = document.getElementById("letter1ResetBtn");
+    const capyBackBtn = document.getElementById("capyBackBtn");
 
     const bdayEnvelope = document.getElementById("bdayEnvelope");
     const bdayCardSheet = document.getElementById("bdayCardSheet");
@@ -655,8 +610,8 @@
     const prevPageBtn = document.getElementById("prevPageBtn");
     const nextPageBtn = document.getElementById("nextPageBtn");
     const pageCounter = document.getElementById("pageCounter");
-    const bdayTapHint = document.getElementById("bdayTapHint");
-    const confettiLayer = document.getElementById("confettiLayer");
+    const bdayBackBtn = document.getElementById("bdayBackBtn");
+    const confettiCanvas = document.getElementById("confettiCanvas");
 
     /* =====================================================
        1. CONTAINER ISOMETRIC (pixel art vẽ bằng canvas)
@@ -870,7 +825,6 @@
     drawContainerScene(cCtx1, RED_PALETTE, 0);
     drawContainerScene(cCtx2, BLUE_PALETTE, 0);
 
-    /* ---------- Mở Container 1 -> Lá thư Capybara ---------- */
     let isOpening = false;
 
     function revealLetter1() {
@@ -930,7 +884,6 @@
       requestAnimationFrame(step);
     }
 
-    /* ---------- Mở Container 2 -> Bức thư sinh nhật ---------- */
     function revealBdayLetter() {
       const cr = containerCanvas2.getBoundingClientRect();
       const scale = cr.width / CW;
@@ -956,7 +909,9 @@
       containersRow.classList.add("dimmed");
       containerBox2.classList.add("leaving");
 
-      // Thả bong bóng đủ màu bay lên khi mở container xanh
+      confettiActive = true;
+      if (confettiCanvas) confettiCanvas.classList.remove("hidden");
+      renderConfetti();
       launchBalloons();
 
       setTimeout(() => {
@@ -1005,92 +960,73 @@
     bindTrigger(containerBox1, openContainer1);
     bindTrigger(containerBox2, openContainer2);
 
-    /* ---------- Quay lại màn hình 2 container ban đầu ---------- */
-    function resetToInitialContainers() {
-      isOpening = false;
-
-      // Đóng & reset trạng thái 2 container
-      drawContainerScene(cCtx1, RED_PALETTE, 0);
-      drawContainerScene(cCtx2, BLUE_PALETTE, 0);
-      containerBox1.classList.remove("opening", "leaving");
-      containerBox2.classList.remove("opening", "leaving");
-
-      // Ẩn cửa sổ lá thư 1 & reset nội dung bên trong
-      letterWindow.classList.remove("ready");
-      letterWindow.style.opacity = "0";
-      letterWindow.style.transform = "none";
-      cardContent.style.display = "block";
-      acceptedMsg.style.display = "none";
-      noBtn.style.position = "static";
-      noBtn.style.left = "";
-      noBtn.style.top = "";
-      noBtn.style.display = "inline-block";
-
-      // Ẩn thiệp sinh nhật & đưa về lại trang 1
-      bdayEnvelope.classList.remove("ready");
-      bdayEnvelope.style.opacity = "0";
-      bdayEnvelope.style.transform = "none";
-      setBdayPage(1);
-
-      // Hiện lại hàng 2 container ban đầu
-      containersRow.style.display = "flex";
-      void containersRow.offsetWidth;
-      containersRow.classList.remove("dimmed");
-    }
-
-    letter1ResetBtn.addEventListener("click", resetToInitialContainers);
-
     /* =====================================================
-       2. VẼ BÀN TAY PIXEL GIƠ NGÓN GIỮA (GIỐNG HÌNH MẪU)
+       2. BÀN TAY PIXEL GIƠ NGÓN GIỮA
        ===================================================== */
     const mfCanvas = document.getElementById("middleFingerCanvas");
     const mfCtx = mfCanvas.getContext("2d");
 
     function drawMiddleFingerPixelArt() {
-      mfCtx.clearRect(0, 0, 22, 29);
+      const GW = 17, GH = 24;
+      const OFFX = 1;
+      const grid = Array.from({ length: GH }, () => Array(GW).fill(false));
+      const set = (c, r) => { grid[r][c] = true; };
+      const vline = (c, r0, r1) => { for (let r = r0; r <= r1; r++) set(c, r); };
+      const hline = (r, c0, c1) => { for (let c = c0; c <= c1; c++) set(c, r); };
 
-      // Ma trận pixel 22x29: 'B' = viền đen (#1e1a1b), 'W' = nền tay trắng (#ffffff)
-      const grid = [
-        ".........BBBB.........",
-        "........BWWWWB........",
-        ".......BWWWWWWB.......",
-        ".......BWWWWWWB.......",
-        ".......BWWWWWWB.......",
-        ".......BWWWWWWB.......",
-        ".......BWWWWWWB.......",
-        ".....BBBWWWWWWBBB.....",
-        "....BWWBWWWWWWBWWBB...",
-        "....BWWBWWWWWWBWWBWB..",
-        "....BWWBWWWWWWBWWBWBB.",
-        ".BBBBWWBWWWWWWBWWBWWWB",
-        "BWWWBWWBWWWWWWBWWBWWWB",
-        "BWWWBWWWWWWWWWWWBWWWWB",
-        "BWWWWWWWWWWWWWWWWWWWWB",
-        ".BWWWWWWWWWWWWWWWWWWWB",
-        "..BBWWWWWWWWWWWWWWWWWB",
-        "...BWWWWWWWWWWWWWWWWWB",
-        "...BWWWWWWWWWWWWWWWWWB",
-        "...BWWWWWWWWWWWWWWWWWB",
-        "....BWWWWWWWWWWWWWWWWB",
-        "....BWWWWWWWWWWWWWWWB.",
-        ".....BWWWWWWWWWWWWWWB.",
-        ".....BWWWWWWWWWWWWWB..",
-        "......BWWWWWWWWWWWWB..",
-        "......BWWWWWWWWWWWWB..",
-        "......BBBBBBBBBBBBBB.."
-      ];
+      set(8, 0); set(9, 0);
+      vline(7, 1, 12);
+      vline(10, 1, 11);
+      hline(7, 5, 6);
+      vline(4, 8, 16);
+      hline(8, 11, 12);
+      hline(9, 13, 14);
+      vline(13, 9, 13);
+      set(15, 10);
+      vline(16, 11, 18);
+      vline(15, 18, 20);
+      vline(14, 20, 23);
+      hline(23, 5, 14);
+      vline(5, 21, 23);
+      vline(4, 19, 21);
+      vline(3, 17, 19);
+      vline(2, 15, 17);
+      vline(1, 13, 15);
+      vline(0, 11, 13);
+      hline(11, 0, 2);
+      set(3, 12);
 
-      const offsetY = 1;
-      for (let y = 0; y < grid.length; y++) {
-        const row = grid[y];
-        for (let x = 0; x < row.length; x++) {
-          const ch = row[x];
-          if (ch === "B") {
-            mfCtx.fillStyle = "#221d1f";
-            mfCtx.fillRect(x, y + offsetY, 1, 1);
-          } else if (ch === "W") {
+      const outside = new Set();
+      const stack = [[-1, -1]];
+      while (stack.length) {
+        const [c, r] = stack.pop();
+        const key = c + "," + r;
+        if (c < -1 || r < -1 || c > GW || r > GH || outside.has(key)) continue;
+        if (c >= 0 && c < GW && r >= 0 && r < GH && grid[r][c]) continue;
+        outside.add(key);
+        stack.push([c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]);
+      }
+
+      mfCtx.clearRect(0, 0, 19, 27);
+
+      for (let y = 24; y <= 26; y++) {
+        for (let x = 0; x < 19; x++) {
+          const d = ((x + 0.5 - 9.5) / 8) ** 2 + ((y + 0.5 - 25.1) / 1.7) ** 2;
+          if (d <= 1) {
+            mfCtx.fillStyle = d < 0.45 ? "rgba(90, 50, 70, 0.24)" : "rgba(90, 50, 70, 0.12)";
+            mfCtx.fillRect(x, y, 1, 1);
+          }
+        }
+      }
+
+      for (let r = 0; r < GH; r++) {
+        for (let c = 0; c < GW; c++) {
+          if (grid[r][c]) {
+            mfCtx.fillStyle = "#161214";
+            mfCtx.fillRect(c + OFFX, r, 1, 1);
+          } else if (!outside.has(c + "," + r)) {
             mfCtx.fillStyle = "#ffffff";
-            mfCtx.fillRect(x, y + offsetY, 1, 1);
+            mfCtx.fillRect(c + OFFX, r, 1, 1);
           }
         }
       }
@@ -1098,56 +1034,126 @@
 
     drawMiddleFingerPixelArt();
 
-    /* ---------- Pháo giấy màu sắc xung quanh nền trang 1 ---------- */
-    function renderCardConfetti() {
-      confettiLayer.innerHTML = "";
-      const colors = [
-        "#ff4d6d", "#ffbe0b", "#3a86ff", "#8338ec",
-        "#06d6a0", "#fb5607", "#ff70a6", "#4cc9f0"
-      ];
-
-      // Phân bố pháo giấy xung quanh viền & khoảng trống của thiệp
-      const spots = [
-        { x: 8,  y: 7,  w: 8, h: 4, rot: 25 },
-        { x: 22, y: 12, w: 6, h: 6, rot: 45, round: true },
-        { x: 48, y: 6,  w: 9, h: 4, rot: -18 },
-        { x: 75, y: 9,  w: 7, h: 5, rot: 35 },
-        { x: 88, y: 15, w: 8, h: 4, rot: -40 },
-        { x: 10, y: 24, w: 7, h: 4, rot: -28 },
-        { x: 86, y: 28, w: 6, h: 6, rot: 15, round: true },
-        { x: 7,  y: 42, w: 8, h: 4, rot: 52 },
-        { x: 90, y: 44, w: 8, h: 4, rot: -32 },
-        { x: 12, y: 58, w: 6, h: 6, rot: 20, round: true },
-        { x: 84, y: 59, w: 9, h: 4, rot: 38 },
-        { x: 9,  y: 72, w: 8, h: 4, rot: -22 },
-        { x: 87, y: 74, w: 7, h: 5, rot: 48 },
-        { x: 16, y: 86, w: 8, h: 4, rot: 16 },
-        { x: 80, y: 86, w: 7, h: 4, rot: -35 },
-        { x: 27, y: 20, w: 6, h: 3, rot: -50 },
-        { x: 71, y: 21, w: 6, h: 3, rot: 42 },
-        { x: 20, y: 49, w: 6, h: 3, rot: 30 },
-        { x: 78, y: 50, w: 6, h: 3, rot: -45 }
-      ];
-
-      spots.forEach((s, idx) => {
-        const piece = document.createElement("span");
-        piece.className = "confetti-piece";
-        piece.style.left = s.x + "%";
-        piece.style.top = s.y + "%";
-        piece.style.width = s.w + "px";
-        piece.style.height = s.h + "px";
-        piece.style.backgroundColor = colors[idx % colors.length];
-        piece.style.setProperty("--rot", s.rot + "deg");
-        piece.style.animationDelay = (idx * 0.14) + "s";
-        if (s.round) piece.style.borderRadius = "50%";
-        confettiLayer.appendChild(piece);
-      });
+    /* =====================================================
+       3. PHÁO GIẤY MÀU SẮC
+       ===================================================== */
+    const cfx = confettiCanvas.getContext("2d");
+    const CF_W = 90, CF_H = 120;
+    const CF_COLORS = ["#ff4d6d", "#ffd23f", "#2fa8ff", "#5fd16b", "#a45cff", "#ff9f1c", "#ffffff", "#10c7b0"];
+    let cfSeed = 11;
+    function seeded() {
+      cfSeed = (cfSeed * 1664525 + 1013904223) >>> 0;
+      return cfSeed / 4294967296;
     }
 
-    renderCardConfetti();
+    const confetti = Array.from({ length: 85 }, () => ({
+      x: seeded() * CF_W,
+      y: seeded() * CF_H,
+      kind: Math.floor(seeded() * 4),
+      color: CF_COLORS[Math.floor(seeded() * CF_COLORS.length)],
+      vy: 0.25 + seeded() * 0.5,
+      ph: seeded() * 6.28
+    }));
+
+    let cfT = 0;
+    let confettiActive = false;
+
+    function renderConfetti() {
+      if (!confettiActive) return;
+      cfT += 1;
+      cfx.clearRect(0, 0, CF_W, CF_H);
+      confetti.forEach(p => {
+        p.y += p.vy;
+        if (p.y > CF_H + 4) {
+          p.y = -4;
+          p.x = Math.random() * CF_W;
+        }
+        const x = Math.round(p.x + Math.sin(cfT * 0.25 + p.ph) * 1.5);
+        const y = Math.round(p.y);
+        cfx.fillStyle = p.color;
+        if (p.kind === 0) {
+          cfx.fillRect(x, y, 2, 1);
+        } else if (p.kind === 1) {
+          cfx.fillRect(x, y, 1, 2);
+        } else if (p.kind === 2) {
+          cfx.fillRect(x, y, 2, 2);
+        } else {
+          cfx.fillRect(x, y, 1, 1);
+          cfx.fillRect(x + 1, y + 1, 1, 1);
+          cfx.fillRect(x, y + 2, 1, 1);
+          cfx.fillRect(x + 1, y + 3, 1, 1);
+        }
+      });
+    }
+    setInterval(renderConfetti, 120);
 
     /* =====================================================
-       3. CHUYỂN TRANG THƯ SINH NHẬT (TRANG 1 -> TRANG 2)
+       4. BÓNG BAY ĐỦ MÀU BAY LÊN
+       ===================================================== */
+    const BALLOON_COLORS = [
+      ["#3b8fe6", "#1f5fa8"],
+      ["#e5383b", "#a31d27"],
+      ["#8e5bd6", "#5e369a"],
+      ["#ffd23f", "#c9a014"],
+      ["#ff8c2a", "#b85a0b"],
+      ["#9aa3ad", "#5f6872"],
+      ["#3fbf6f", "#238449"],
+      ["#ff7eb6", "#c4457e"]
+    ];
+    const balloonURLs = {};
+    let balloonTimers = [];
+
+    function balloonURL(idx) {
+      if (balloonURLs[idx]) return balloonURLs[idx];
+      const [color, dark] = BALLOON_COLORS[idx];
+      const c = document.createElement("canvas");
+      c.width = 14; c.height = 24;
+      const g = c.getContext("2d");
+      const inside = (x, y) => ((x + 0.5 - 7) / 6.3) ** 2 + ((y + 0.5 - 7.6) / 7.4) ** 2 <= 1;
+      for (let y = 0; y < 17; y++) {
+        for (let x = 0; x < 14; x++) {
+          if (!inside(x, y)) continue;
+          const edge = !inside(x + 1, y) || !inside(x - 1, y) || !inside(x, y + 1) || !inside(x, y - 1);
+          g.fillStyle = edge ? dark : color;
+          g.fillRect(x, y, 1, 1);
+        }
+      }
+      g.fillStyle = "rgba(255,255,255,0.8)";
+      g.fillRect(4, 3, 2, 1);
+      g.fillRect(3, 4, 1, 3);
+      g.fillStyle = dark;
+      g.fillRect(6, 15, 3, 1);
+      g.fillRect(5, 16, 5, 1);
+      g.fillStyle = "#8a7a84";
+      [[7, 17], [7, 18], [8, 19], [8, 20], [7, 21], [6, 22], [6, 23]].forEach(([x, y]) => g.fillRect(x, y, 1, 1));
+      balloonURLs[idx] = c.toDataURL();
+      return balloonURLs[idx];
+    }
+
+    function launchBalloons() {
+      const total = 26;
+      for (let i = 0; i < total; i++) {
+        const t = setTimeout(() => {
+          const img = document.createElement("img");
+          img.className = "balloon";
+          img.alt = "";
+          img.src = balloonURL((i * 3) % BALLOON_COLORS.length);
+          const w = 40 + Math.random() * 28;
+          const dur = 5.5 + Math.random() * 3.5;
+          img.style.width = w + "px";
+          img.style.left = (3 + Math.random() * 90) + "vw";
+          img.style.setProperty("--dur", dur + "s");
+          img.style.setProperty("--sway", ((Math.random() < 0.5 ? -1 : 1) * (12 + Math.random() * 22)) + "px");
+          document.body.appendChild(img);
+          const rm = setTimeout(() => img.remove(), dur * 1000 + 300);
+          balloonTimers.push(rm);
+        }, i * 160);
+        balloonTimers.push(t);
+      }
+    }
+
+    /* =====================================================
+       5. CHUYỂN TRANG THƯ SINH NHẬT (TRANG 1 -> TRANG 2)
        ===================================================== */
     let currentBdayPage = 1;
 
@@ -1156,25 +1162,20 @@
       if (currentBdayPage === 2) {
         bdayPage1.classList.add("hidden-page");
         bdayPage2.classList.remove("hidden-page");
-        pageCounter.textContent = "I want to choose again";
-        pageCounter.classList.add("reset-action");
-        bdayTapHint.textContent = "Nhấn vào \"I want to choose again\" để chọn lại container ♡";
-        launchBalloons();
+        pageCounter.textContent = "Page 2 of 2";
+        confettiActive = false;
+        if (confettiCanvas) confettiCanvas.classList.add("hidden");
+        if (bdayBackBtn) bdayBackBtn.hidden = false;
       } else {
         bdayPage2.classList.add("hidden-page");
         bdayPage1.classList.remove("hidden-page");
         pageCounter.textContent = "Page 1 of 2";
-        pageCounter.classList.remove("reset-action");
-        bdayTapHint.textContent = "Ấn tiếp vào bức thư để mở thiệp sinh nhật ♡";
+        if (confettiCanvas) confettiCanvas.classList.remove("hidden");
+        confettiActive = true;
+        renderConfetti();
+        if (bdayBackBtn) bdayBackBtn.hidden = true;
       }
     }
-
-    pageCounter.addEventListener("click", (e) => {
-      if (currentBdayPage === 2) {
-        e.stopPropagation();
-        resetToInitialContainers();
-      }
-    });
 
     bdayCardSheet.addEventListener("click", () => {
       setBdayPage(currentBdayPage === 1 ? 2 : 1);
@@ -1198,7 +1199,7 @@
     });
 
     /* =====================================================
-       4. CAPYBARA CHUYỂN ĐỘNG NHẤP NHÔ TRONG NƯỚC
+       6. CAPYBARA CHUYỂN ĐỘNG NHẤP NHÔ TRONG NƯỚC
        ===================================================== */
     const canvas = document.getElementById("capyCanvas");
     const ctx = canvas.getContext("2d");
@@ -1350,7 +1351,7 @@
     setInterval(renderCapy, 450);
 
     /* =====================================================
-       5. NÚT NO CHẠY TRỐN & NÚT YES HIỆN LỜI NHẮN
+       7. NÚT NO CHẠY TRỐN & NÚT YES HIỆN LỜI NHẮN
        ===================================================== */
     function dodgeButton() {
       const pad = 24;
@@ -1399,39 +1400,66 @@
       }
     }
 
-    function launchBalloons() {
-      const balloonColors = [
-        "#3b82f6", // xanh dương
-        "#ef4444", // đỏ
-        "#a855f7", // tím
-        "#facc15", // vàng
-        "#fb923c", // cam
-        "#9ca3af", // xám
-        "#10b981", // xanh lá
-        "#ec4899"  // hồng
-      ];
+    /* =====================================================
+       8. NÚT BACK: QUAY VỀ MÀN HÌNH 2 CONTAINER BAN ĐẦU
+       ===================================================== */
+    function resetToStart() {
+      balloonTimers.forEach(id => clearTimeout(id));
+      balloonTimers = [];
+      document.querySelectorAll(".balloon, .floating-balloon, .floating-heart").forEach(el => el.remove());
 
-      for (let i = 0; i < 26; i++) {
-        setTimeout(() => {
-          const balloon = document.createElement("div");
-          balloon.className = "floating-balloon";
-          const color = balloonColors[i % balloonColors.length];
-          const scale = 0.8 + Math.random() * 0.45;
-          const dur = (3.6 + Math.random() * 1.6).toFixed(2) + "s";
-          const sway = ((Math.random() - 0.5) * 50).toFixed(0) + "px";
+      letterWindow.classList.remove("ready");
+      letterWindow.style.transition = "none";
+      letterWindow.style.opacity = "0";
+      letterWindow.style.transform = "none";
+      cardContent.style.display = "";
+      acceptedMsg.style.display = "none";
 
-          balloon.style.left = (Math.random() * 94 + 2) + "vw";
-          balloon.style.backgroundColor = color;
-          balloon.style.width = Math.round(28 * scale) + "px";
-          balloon.style.height = Math.round(34 * scale) + "px";
-          balloon.style.setProperty("--dur", dur);
-          balloon.style.setProperty("--sway", sway);
+      noBtn.removeAttribute("style");
+      noBtn.style.display = "inline-block";
+      noBtn.style.visibility = "visible";
+      noBtn.style.opacity = "1";
 
-          document.body.appendChild(balloon);
-          setTimeout(() => balloon.remove(), 5400);
-        }, i * 110);
+      bdayEnvelope.classList.remove("ready");
+      bdayEnvelope.style.transition = "none";
+      bdayEnvelope.style.opacity = "0";
+      bdayEnvelope.style.transform = "none";
+
+      confettiActive = false;
+      if (confettiCanvas) {
+        confettiCanvas.classList.add("hidden");
+        cfx.clearRect(0, 0, CF_W, CF_H);
       }
+
+      setBdayPage(1);
+      if (bdayBackBtn) bdayBackBtn.hidden = true;
+
+      [containerBox1, containerBox2].forEach(box => box.classList.remove("opening", "leaving"));
+      drawContainerScene(cCtx1, RED_PALETTE, 0);
+      drawContainerScene(cCtx2, BLUE_PALETTE, 0);
+
+      containersRow.style.display = "flex";
+      containersRow.classList.add("dimmed");
+      void containersRow.offsetWidth;
+      containersRow.classList.remove("dimmed");
+
+      isOpening = false;
+    }
+
+    if (bdayBackBtn) {
+      bdayBackBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        resetToStart();
+      });
+    }
+
+    if (capyBackBtn) {
+      capyBackBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        resetToStart();
+      });
     }
   </script>
-</body>
-</html>
+  </body>
+  </html>
+     

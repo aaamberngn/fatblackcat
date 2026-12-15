@@ -252,12 +252,25 @@
       font-size: 14px;
     }
 
-    .return-btn {
-      margin-top: 10px;
-      background: #ffe0ea;
-      color: #5c2b3c;
+    .choose-again-link {
+      display: inline-block;
+      font-family: inherit;
       font-size: 12px;
-      padding: 6px 14px;
+      font-weight: bold;
+      color: #6b3b4c;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #d498ac;
+      border-radius: 999px;
+      padding: 4px 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+      text-decoration: underline;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .choose-again-link:hover {
+      background: #ffffff;
+      transform: scale(1.04);
     }
 
     /* --- 2. BỨC THƯ SINH NHẬT (TỪ CONTAINER 2) --- */
@@ -302,62 +315,14 @@
       cursor: pointer;
     }
 
-    /* Mảnh báo giấy rơi bên trong nền thiệp */
-    .paper-scraps-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .paper-scrap {
-      position: absolute;
-      top: -28px;
-      background: #fffdf9;
-      border: 1px solid #d5b8be;
-      box-shadow: 1px 1px 0 rgba(122, 54, 78, 0.16);
-      opacity: 0.92;
-      animation: fallPaper linear infinite;
-    }
-
-    .paper-scrap::after {
-      content: "";
-      position: absolute;
-      left: 2px;
-      right: 2px;
-      top: 3px;
-      height: 1px;
-      background: rgba(140, 110, 120, 0.35);
-      box-shadow: 0 3px 0 rgba(140, 110, 120, 0.28);
-    }
-
-    @keyframes fallPaper {
-      0% {
-        transform: translateY(-28px) rotate(0deg);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.92;
-      }
-      90% {
-        opacity: 0.92;
-      }
-      100% {
-        transform: translateY(480px) rotate(220deg);
-        opacity: 0;
-      }
-    }
-
     .bday-page {
       position: absolute;
       inset: 0;
-      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 22px 18px 46px;
+      padding: 22px 18px 48px;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
@@ -367,36 +332,78 @@
       pointer-events: none;
     }
 
+    /* Pháo giấy màu sắc nền trang 1 */
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      border-radius: 2px;
+      opacity: 0.9;
+      animation: confettiSway 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes confettiSway {
+      0% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      100% { transform: translateY(5px) rotate(calc(var(--rot, 0deg) + 18deg)); }
+    }
+
     #middleFingerCanvas {
-      width: 210px;
-      max-width: 72%;
+      position: relative;
+      z-index: 1;
+      width: 196px;
+      max-width: 68%;
       height: auto;
-      aspect-ratio: 64 / 80;
+      aspect-ratio: 22 / 29;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       margin-top: 10px;
-      filter: drop-shadow(0 6px 10px rgba(120, 48, 70, 0.18));
+      filter: drop-shadow(0 6px 10px rgba(70, 35, 48, 0.16));
     }
 
     .bday-script-title {
+      position: relative;
+      z-index: 1;
       font-family: "Pacifico", cursive;
       font-size: 32px;
       color: #2b2628;
       line-height: 1.15;
       margin-bottom: 10px;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
     }
 
     .page-counter {
       position: absolute;
-      bottom: 12px;
+      bottom: 11px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 12px;
       font-weight: bold;
       color: #7d5664;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
       z-index: 4;
+    }
+
+    .page-counter.reset-action {
+      background: rgba(255, 255, 255, 0.92);
+      color: #b53463;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #d498ac;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .page-counter.reset-action:hover {
+      background: #ffffff;
+      color: #8f1d47;
     }
 
     .nav-arrow-btn {
@@ -463,7 +470,6 @@
       font-weight: bold;
       font-size: 13px;
       color: #a83860;
-      margin-bottom: 10px;
     }
 
     .bday-tap-hint {
@@ -473,6 +479,7 @@
       color: #8c4d63;
     }
 
+    /* Hiệu ứng trái tim bay lên (Container 1) */
     .floating-heart {
       position: fixed;
       bottom: -20px;
@@ -487,51 +494,59 @@
       100% { transform: translateY(-105vh) scale(1.4); opacity: 0; }
     }
 
-    /* Bong bóng sắc màu bay lên khi mở container xanh */
-    .color-bubble {
+    /* Hiệu ứng bong bóng đủ màu bay lên (Container 2) */
+    .floating-balloon {
       position: fixed;
-      bottom: -48px;
-      border-radius: 50%;
+      bottom: -75px;
+      width: 28px;
+      height: 34px;
+      border-radius: 50% 50% 48% 48%;
       pointer-events: none;
       z-index: 100;
-      animation: bubbleRise var(--dur, 3.2s) ease-in forwards;
-      box-shadow:
-        inset -4px -4px 8px rgba(0, 0, 0, 0.12),
-        inset 3px 3px 7px rgba(255, 255, 255, 0.8),
-        0 4px 10px rgba(0, 0, 0, 0.08);
+      box-shadow: inset -5px -6px 10px rgba(0, 0, 0, 0.16),
+                  inset 5px 5px 8px rgba(255, 255, 255, 0.55);
+      animation: balloonFloatUp var(--dur, 4.2s) ease-in forwards;
     }
 
-    .color-bubble::after {
+    .floating-balloon::before {
       content: "";
       position: absolute;
-      top: 20%;
-      left: 22%;
-      width: 26%;
-      height: 18%;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.75);
-      transform: rotate(-28deg);
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 5px;
+      background: inherit;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
     }
 
-    @keyframes bubbleRise {
+    .floating-balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      width: 1.5px;
+      height: 22px;
+      background: rgba(95, 75, 85, 0.55);
+    }
+
+    @keyframes balloonFloatUp {
       0% {
-        transform: translateY(0) translateX(0) scale(0.75);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.92;
+        transform: translateY(0) translateX(0) rotate(-4deg) scale(0.88);
+        opacity: 0.96;
       }
       50% {
-        transform: translateY(-52vh) translateX(var(--sway, 16px)) scale(1);
+        transform: translateY(-55vh) translateX(var(--sway, 18px)) rotate(5deg) scale(1);
+        opacity: 1;
       }
       100% {
-        transform: translateY(-112vh) translateX(calc(var(--sway, 16px) * -0.6)) scale(1.12);
+        transform: translateY(-118vh) translateX(calc(var(--sway, 18px) * -0.7)) rotate(-4deg) scale(1.06);
         opacity: 0;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .container-wrapper, .paper-scrap { animation: none; }
+      .container-wrapper { animation: none; }
     }
   </style>
 </head>
@@ -579,7 +594,7 @@
           Not for you<br>
           For us!
         </p>
-        <button type="button" class="return-btn" data-return-containers>Quay về 2 container</button>
+        <button type="button" class="choose-again-link" id="letter1ResetBtn">I want to choose again</button>
       </div>
     </div>
 
@@ -588,12 +603,10 @@
       <div class="bday-top-badge">Card from The best guy</div>
 
       <div class="bday-card-sheet" id="bdayCardSheet" role="button" tabindex="0" aria-label="Nhấn để xem thiệp chúc mừng sinh nhật">
-        <!-- Mảnh báo giấy rơi trên nền thiệp -->
-        <div class="paper-scraps-layer" id="paperScrapsLayer" aria-hidden="true"></div>
-
-        <!-- Trang 1: Ngón giữa + Happy Birthday -->
+        <!-- Trang 1: Pháo giấy nền + Ngón giữa pixel + Happy Birthday -->
         <div class="bday-page" id="bdayPage1">
-          <canvas id="middleFingerCanvas" width="64" height="80" aria-label="Pixel middle finger"></canvas>
+          <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+          <canvas id="middleFingerCanvas" width="22" height="29" aria-label="Pixel middle finger"></canvas>
           <div class="bday-script-title">Happy Birthday</div>
         </div>
 
@@ -606,7 +619,6 @@
               Happy birthday A!🎉🎊💀 damn you old ash today. Wishing you good things and hopefully a wife this year. You're too old to be messing around. 🤟🏻
             </p>
             <div class="bday-sign">- Amber ♡</div>
-            <button type="button" class="return-btn" data-return-containers>Quay về 2 container</button>
           </div>
         </div>
 
@@ -634,19 +646,17 @@
     const yesBtn = document.getElementById("yesBtn");
     const cardContent = document.getElementById("cardContent");
     const acceptedMsg = document.getElementById("acceptedMsg");
+    const letter1ResetBtn = document.getElementById("letter1ResetBtn");
 
     const bdayEnvelope = document.getElementById("bdayEnvelope");
     const bdayCardSheet = document.getElementById("bdayCardSheet");
-    const paperScrapsLayer = document.getElementById("paperScrapsLayer");
     const bdayPage1 = document.getElementById("bdayPage1");
     const bdayPage2 = document.getElementById("bdayPage2");
     const prevPageBtn = document.getElementById("prevPageBtn");
     const nextPageBtn = document.getElementById("nextPageBtn");
     const pageCounter = document.getElementById("pageCounter");
     const bdayTapHint = document.getElementById("bdayTapHint");
-
-    let openedRed = false;
-    let openedBlue = false;
+    const confettiLayer = document.getElementById("confettiLayer");
 
     /* =====================================================
        1. CONTAINER ISOMETRIC (pixel art vẽ bằng canvas)
@@ -864,7 +874,6 @@
     let isOpening = false;
 
     function revealLetter1() {
-      openedRed = true;
       const cr = containerCanvas1.getBoundingClientRect();
       const scale = cr.width / CW;
       const door = P(7.5, 0, H / 2);
@@ -896,7 +905,6 @@
         noBtn.style.display = "inline-block";
         noBtn.style.visibility = "visible";
         noBtn.style.opacity = "1";
-        isOpening = false;
       }, 900);
     }
 
@@ -922,11 +930,8 @@
       requestAnimationFrame(step);
     }
 
-    /* ---------- Mở Container 2 -> Bức thư sinh nhật + Bong bóng sắc màu ---------- */
+    /* ---------- Mở Container 2 -> Bức thư sinh nhật ---------- */
     function revealBdayLetter() {
-      openedBlue = true;
-      launchColorBubbles();
-
       const cr = containerCanvas2.getBoundingClientRect();
       const scale = cr.width / CW;
       const door = P(7.5, 0, H / 2);
@@ -951,11 +956,13 @@
       containersRow.classList.add("dimmed");
       containerBox2.classList.add("leaving");
 
+      // Thả bong bóng đủ màu bay lên khi mở container xanh
+      launchBalloons();
+
       setTimeout(() => {
         containersRow.style.display = "none";
         bdayEnvelope.style.transition = "none";
         bdayEnvelope.style.transform = "none";
-        isOpening = false;
       }, 900);
     }
 
@@ -998,102 +1005,149 @@
     bindTrigger(containerBox1, openContainer1);
     bindTrigger(containerBox2, openContainer2);
 
-    /* =====================================================
-       2. MẢNH BÁO GIẤY RƠI TRÊN NỀN THIỆP SINH NHẬT
-       ===================================================== */
-    function initFallingPaperScraps() {
-      paperScrapsLayer.innerHTML = "";
-      const scrapCount = 16;
-      for (let i = 0; i < scrapCount; i++) {
-        const scrap = document.createElement("div");
-        scrap.className = "paper-scrap";
-        const w = 10 + (i % 4) * 3;
-        const h = 13 + ((i + 1) % 3) * 4;
-        scrap.style.width = `${w}px`;
-        scrap.style.height = `${h}px`;
-        scrap.style.left = `${((i * 6.3) % 92) + 2}%`;
-        scrap.style.animationDuration = `${3.4 + (i % 5) * 0.65}s`;
-        scrap.style.animationDelay = `${-((i * 0.45) % 4.5)}s`;
-        paperScrapsLayer.appendChild(scrap);
-      }
+    /* ---------- Quay lại màn hình 2 container ban đầu ---------- */
+    function resetToInitialContainers() {
+      isOpening = false;
+
+      // Đóng & reset trạng thái 2 container
+      drawContainerScene(cCtx1, RED_PALETTE, 0);
+      drawContainerScene(cCtx2, BLUE_PALETTE, 0);
+      containerBox1.classList.remove("opening", "leaving");
+      containerBox2.classList.remove("opening", "leaving");
+
+      // Ẩn cửa sổ lá thư 1 & reset nội dung bên trong
+      letterWindow.classList.remove("ready");
+      letterWindow.style.opacity = "0";
+      letterWindow.style.transform = "none";
+      cardContent.style.display = "block";
+      acceptedMsg.style.display = "none";
+      noBtn.style.position = "static";
+      noBtn.style.left = "";
+      noBtn.style.top = "";
+      noBtn.style.display = "inline-block";
+
+      // Ẩn thiệp sinh nhật & đưa về lại trang 1
+      bdayEnvelope.classList.remove("ready");
+      bdayEnvelope.style.opacity = "0";
+      bdayEnvelope.style.transform = "none";
+      setBdayPage(1);
+
+      // Hiện lại hàng 2 container ban đầu
+      containersRow.style.display = "flex";
+      void containersRow.offsetWidth;
+      containersRow.classList.remove("dimmed");
     }
 
-    initFallingPaperScraps();
+    letter1ResetBtn.addEventListener("click", resetToInitialContainers);
 
     /* =====================================================
-       3. VẼ BÀN TAY PIXEL GIƠ NGÓN GIỮA RÕ NÉT (64x80)
+       2. VẼ BÀN TAY PIXEL GIƠ NGÓN GIỮA (GIỐNG HÌNH MẪU)
        ===================================================== */
     const mfCanvas = document.getElementById("middleFingerCanvas");
     const mfCtx = mfCanvas.getContext("2d");
 
     function drawMiddleFingerPixelArt() {
-      mfCtx.clearRect(0, 0, 64, 80);
+      mfCtx.clearRect(0, 0, 22, 29);
 
-      const outline = "#261b20";
-      const skin = "#e0a572";
-      const skinLight = "#f2c194";
-      const skinShade = "#be7e4a";
-      const skinDeep = "#9d6235";
+      // Ma trận pixel 22x29: 'B' = viền đen (#1e1a1b), 'W' = nền tay trắng (#ffffff)
+      const grid = [
+        ".........BBBB.........",
+        "........BWWWWB........",
+        ".......BWWWWWWB.......",
+        ".......BWWWWWWB.......",
+        ".......BWWWWWWB.......",
+        ".......BWWWWWWB.......",
+        ".......BWWWWWWB.......",
+        ".....BBBWWWWWWBBB.....",
+        "....BWWBWWWWWWBWWBB...",
+        "....BWWBWWWWWWBWWBWB..",
+        "....BWWBWWWWWWBWWBWBB.",
+        ".BBBBWWBWWWWWWBWWBWWWB",
+        "BWWWBWWBWWWWWWBWWBWWWB",
+        "BWWWBWWWWWWWWWWWBWWWWB",
+        "BWWWWWWWWWWWWWWWWWWWWB",
+        ".BWWWWWWWWWWWWWWWWWWWB",
+        "..BBWWWWWWWWWWWWWWWWWB",
+        "...BWWWWWWWWWWWWWWWWWB",
+        "...BWWWWWWWWWWWWWWWWWB",
+        "...BWWWWWWWWWWWWWWWWWB",
+        "....BWWWWWWWWWWWWWWWWB",
+        "....BWWWWWWWWWWWWWWWB.",
+        ".....BWWWWWWWWWWWWWWB.",
+        ".....BWWWWWWWWWWWWWB..",
+        "......BWWWWWWWWWWWWB..",
+        "......BWWWWWWWWWWWWB..",
+        "......BBBBBBBBBBBBBB.."
+      ];
 
-      function fill(x, y, w, h, color) {
-        mfCtx.fillStyle = color;
-        mfCtx.fillRect(x, y, w, h);
+      const offsetY = 1;
+      for (let y = 0; y < grid.length; y++) {
+        const row = grid[y];
+        for (let x = 0; x < row.length; x++) {
+          const ch = row[x];
+          if (ch === "B") {
+            mfCtx.fillStyle = "#221d1f";
+            mfCtx.fillRect(x, y + offsetY, 1, 1);
+          } else if (ch === "W") {
+            mfCtx.fillStyle = "#ffffff";
+            mfCtx.fillRect(x, y + offsetY, 1, 1);
+          }
+        }
       }
-
-      // Ngón giữa cao nổi bật (x: 27..36, y: 8..44)
-      fill(26, 7, 11, 38, outline);
-      fill(27, 8, 9, 36, skin);
-      fill(27, 8, 2, 36, skinLight);
-      fill(34, 8, 2, 36, skinShade);
-      // Đầu móng/khớp ngón giữa
-      fill(28, 9, 7, 2, skinLight);
-      fill(27, 20, 9, 1, skinShade);
-      fill(27, 32, 9, 1, skinShade);
-
-      // Các ngón phụ gập bên trái (trỏ, áp út, út)
-      const leftFingers = [
-        { x: 15, y: 31, w: 11, h: 8 },
-        { x: 15, y: 40, w: 11, h: 8 },
-        { x: 16, y: 49, w: 10, h: 7 }
-      ];
-      leftFingers.forEach(f => {
-        fill(f.x - 1, f.y - 1, f.w + 2, f.h + 2, outline);
-        fill(f.x, f.y, f.w, f.h, skin);
-        fill(f.x, f.y, f.w, 2, skinLight);
-        fill(f.x, f.y + f.h - 2, f.w, 2, skinShade);
-      });
-
-      // Các ngón phụ gập bên phải
-      const rightFingers = [
-        { x: 37, y: 31, w: 11, h: 8 },
-        { x: 37, y: 40, w: 11, h: 8 },
-        { x: 37, y: 49, w: 10, h: 7 }
-      ];
-      rightFingers.forEach(f => {
-        fill(f.x - 1, f.y - 1, f.w + 2, f.h + 2, outline);
-        fill(f.x, f.y, f.w, f.h, skin);
-        fill(f.x, f.y, f.w, 2, skinLight);
-        fill(f.x, f.y + f.h - 2, f.w, 2, skinShade);
-      });
-
-      // Phần bàn tay dưới + cổ tay
-      fill(17, 45, 29, 25, outline);
-      fill(18, 46, 27, 23, skinShade);
-      fill(18, 46, 4, 22, skinLight);
-      fill(41, 46, 4, 22, skinDeep);
-
-      // Ngón cái gập ngang phía trước rõ khối
-      fill(21, 51, 18, 10, outline);
-      fill(22, 52, 16, 8, skin);
-      fill(22, 52, 16, 2, skinLight);
-      fill(22, 58, 16, 2, skinShade);
-      fill(37, 52, 1, 8, skinDeep);
     }
 
     drawMiddleFingerPixelArt();
 
+    /* ---------- Pháo giấy màu sắc xung quanh nền trang 1 ---------- */
+    function renderCardConfetti() {
+      confettiLayer.innerHTML = "";
+      const colors = [
+        "#ff4d6d", "#ffbe0b", "#3a86ff", "#8338ec",
+        "#06d6a0", "#fb5607", "#ff70a6", "#4cc9f0"
+      ];
+
+      // Phân bố pháo giấy xung quanh viền & khoảng trống của thiệp
+      const spots = [
+        { x: 8,  y: 7,  w: 8, h: 4, rot: 25 },
+        { x: 22, y: 12, w: 6, h: 6, rot: 45, round: true },
+        { x: 48, y: 6,  w: 9, h: 4, rot: -18 },
+        { x: 75, y: 9,  w: 7, h: 5, rot: 35 },
+        { x: 88, y: 15, w: 8, h: 4, rot: -40 },
+        { x: 10, y: 24, w: 7, h: 4, rot: -28 },
+        { x: 86, y: 28, w: 6, h: 6, rot: 15, round: true },
+        { x: 7,  y: 42, w: 8, h: 4, rot: 52 },
+        { x: 90, y: 44, w: 8, h: 4, rot: -32 },
+        { x: 12, y: 58, w: 6, h: 6, rot: 20, round: true },
+        { x: 84, y: 59, w: 9, h: 4, rot: 38 },
+        { x: 9,  y: 72, w: 8, h: 4, rot: -22 },
+        { x: 87, y: 74, w: 7, h: 5, rot: 48 },
+        { x: 16, y: 86, w: 8, h: 4, rot: 16 },
+        { x: 80, y: 86, w: 7, h: 4, rot: -35 },
+        { x: 27, y: 20, w: 6, h: 3, rot: -50 },
+        { x: 71, y: 21, w: 6, h: 3, rot: 42 },
+        { x: 20, y: 49, w: 6, h: 3, rot: 30 },
+        { x: 78, y: 50, w: 6, h: 3, rot: -45 }
+      ];
+
+      spots.forEach((s, idx) => {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = s.x + "%";
+        piece.style.top = s.y + "%";
+        piece.style.width = s.w + "px";
+        piece.style.height = s.h + "px";
+        piece.style.backgroundColor = colors[idx % colors.length];
+        piece.style.setProperty("--rot", s.rot + "deg");
+        piece.style.animationDelay = (idx * 0.14) + "s";
+        if (s.round) piece.style.borderRadius = "50%";
+        confettiLayer.appendChild(piece);
+      });
+    }
+
+    renderCardConfetti();
+
     /* =====================================================
-       4. CHUYỂN TRANG THƯ SINH NHẬT (TRANG 1 -> TRANG 2)
+       3. CHUYỂN TRANG THƯ SINH NHẬT (TRANG 1 -> TRANG 2)
        ===================================================== */
     let currentBdayPage = 1;
 
@@ -1102,31 +1156,33 @@
       if (currentBdayPage === 2) {
         bdayPage1.classList.add("hidden-page");
         bdayPage2.classList.remove("hidden-page");
-        pageCounter.textContent = "Page 2 of 2";
-        bdayTapHint.textContent = "Nhấn lại để quay về trang 1 hoặc dùng nút < >";
+        pageCounter.textContent = "I want to choose again";
+        pageCounter.classList.add("reset-action");
+        bdayTapHint.textContent = "Nhấn vào \"I want to choose again\" để chọn lại container ♡";
+        launchBalloons();
       } else {
         bdayPage2.classList.add("hidden-page");
         bdayPage1.classList.remove("hidden-page");
         pageCounter.textContent = "Page 1 of 2";
+        pageCounter.classList.remove("reset-action");
         bdayTapHint.textContent = "Ấn tiếp vào bức thư để mở thiệp sinh nhật ♡";
       }
     }
 
-    bdayCardSheet.addEventListener("click", () => {
-      if (openedRed && openedBlue && currentBdayPage === 2) {
-        returnToContainers();
-        return;
+    pageCounter.addEventListener("click", (e) => {
+      if (currentBdayPage === 2) {
+        e.stopPropagation();
+        resetToInitialContainers();
       }
+    });
+
+    bdayCardSheet.addEventListener("click", () => {
       setBdayPage(currentBdayPage === 1 ? 2 : 1);
     });
 
     bdayCardSheet.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        if (openedRed && openedBlue && currentBdayPage === 2) {
-          returnToContainers();
-          return;
-        }
         setBdayPage(currentBdayPage === 1 ? 2 : 1);
       }
     });
@@ -1142,7 +1198,7 @@
     });
 
     /* =====================================================
-       5. CAPYBARA CHUYỂN ĐỘNG NHẤP NHÔ TRONG NƯỚC
+       4. CAPYBARA CHUYỂN ĐỘNG NHẤP NHÔ TRONG NƯỚC
        ===================================================== */
     const canvas = document.getElementById("capyCanvas");
     const ctx = canvas.getContext("2d");
@@ -1294,7 +1350,7 @@
     setInterval(renderCapy, 450);
 
     /* =====================================================
-       6. NÚT NO CHẠY TRỐN, NÚT YES & QUAY VỀ 2 CONTAINER
+       5. NÚT NO CHẠY TRỐN & NÚT YES HIỆN LỜI NHẮN
        ===================================================== */
     function dodgeButton() {
       const pad = 24;
@@ -1343,73 +1399,39 @@
       }
     }
 
-    function launchColorBubbles() {
-      const bubbleColors = [
-        "#ff6b9d",
-        "#4ecdc4",
-        "#ffd166",
-        "#9b5de5",
-        "#48cae4",
-        "#ff9f1c",
-        "#80ed99"
+    function launchBalloons() {
+      const balloonColors = [
+        "#3b82f6", // xanh dương
+        "#ef4444", // đỏ
+        "#a855f7", // tím
+        "#facc15", // vàng
+        "#fb923c", // cam
+        "#9ca3af", // xám
+        "#10b981", // xanh lá
+        "#ec4899"  // hồng
       ];
-      for (let i = 0; i < 30; i++) {
+
+      for (let i = 0; i < 26; i++) {
         setTimeout(() => {
-          const bubble = document.createElement("div");
-          bubble.className = "color-bubble";
-          const size = 18 + Math.random() * 24;
-          const color = bubbleColors[i % bubbleColors.length];
-          bubble.style.width = `${size}px`;
-          bubble.style.height = `${size}px`;
-          bubble.style.left = `${Math.random() * 94 + 2}vw`;
-          bubble.style.background = `radial-gradient(circle at 30% 30%, #ffffff88, ${color})`;
-          bubble.style.setProperty("--dur", `${2.8 + Math.random() * 1.4}s`);
-          bubble.style.setProperty("--sway", `${(Math.random() > 0.5 ? 1 : -1) * (12 + Math.random() * 20)}px`);
-          document.body.appendChild(bubble);
-          setTimeout(() => bubble.remove(), 4400);
-        }, i * 85);
+          const balloon = document.createElement("div");
+          balloon.className = "floating-balloon";
+          const color = balloonColors[i % balloonColors.length];
+          const scale = 0.8 + Math.random() * 0.45;
+          const dur = (3.6 + Math.random() * 1.6).toFixed(2) + "s";
+          const sway = ((Math.random() - 0.5) * 50).toFixed(0) + "px";
+
+          balloon.style.left = (Math.random() * 94 + 2) + "vw";
+          balloon.style.backgroundColor = color;
+          balloon.style.width = Math.round(28 * scale) + "px";
+          balloon.style.height = Math.round(34 * scale) + "px";
+          balloon.style.setProperty("--dur", dur);
+          balloon.style.setProperty("--sway", sway);
+
+          document.body.appendChild(balloon);
+          setTimeout(() => balloon.remove(), 5400);
+        }, i * 110);
       }
     }
-
-    function returnToContainers() {
-      isOpening = false;
-      letterWindow.classList.remove("ready");
-      letterWindow.style.opacity = "0";
-      letterWindow.style.transform = "none";
-
-      bdayEnvelope.classList.remove("ready");
-      bdayEnvelope.style.opacity = "0";
-      bdayEnvelope.style.transform = "none";
-
-      cardContent.style.display = "block";
-      acceptedMsg.style.display = "none";
-
-      noBtn.style.position = "static";
-      noBtn.style.left = "";
-      noBtn.style.top = "";
-      noBtn.style.display = "inline-block";
-      noBtn.style.visibility = "visible";
-      noBtn.style.opacity = "1";
-
-      setBdayPage(1);
-
-      drawContainerScene(cCtx1, RED_PALETTE, 0);
-      drawContainerScene(cCtx2, BLUE_PALETTE, 0);
-
-      containerBox1.classList.remove("opening", "leaving");
-      containerBox2.classList.remove("opening", "leaving");
-
-      containersRow.style.display = "flex";
-      void containersRow.offsetWidth;
-      containersRow.classList.remove("dimmed");
-    }
-
-    document.querySelectorAll("[data-return-containers]").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        returnToContainers();
-      });
-    });
   </script>
 </body>
 </html>

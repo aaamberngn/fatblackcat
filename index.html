@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOVE</title>
+  <title>Secret Lover ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -27,15 +30,109 @@
       overflow: hidden;
     }
 
+    /* Các lớp nằm chồng lên nhau trong cùng một ô lưới */
+    .stage {
+      display: grid;
+      place-items: center;
+      width: 100%;
+    }
+
+    .stage > * {
+      grid-area: 1 / 1;
+    }
+
+    /* Hàng chứa 2 container isometric */
+    .containers-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      padding: 12px;
+      transition: opacity 0.45s ease, transform 0.5s ease;
+    }
+
+    .containers-row.dimmed {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.92);
+    }
+
+    /* --- CONTAINER ISOMETRIC MỞ ĐẦU --- */
+    .container-wrapper {
+      position: relative;
+      cursor: pointer;
+      animation: floatContainer 2.2s ease-in-out infinite;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.5s ease;
+      outline: none;
+    }
+
+    .container-wrapper:nth-child(2) {
+      animation-delay: -1.1s;
+    }
+
+    @keyframes floatContainer {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .container-wrapper.opening {
+      animation: none;
+      cursor: default;
+    }
+
+    .container-wrapper.leaving {
+      transform: translateY(40px) scale(0.78);
+      opacity: 0;
+    }
+
+    .containerCanvas {
+      display: block;
+      width: 340px;
+      max-width: 84vw;
+      height: auto;
+      aspect-ratio: 116 / 96;
+      margin: 0 auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 12px 16px rgba(140, 24, 45, 0.22));
+    }
+
+    .hint-text {
+      margin-top: 4px;
+      color: #b5446e;
+      font-size: 12px;
+      font-weight: bold;
+      transition: opacity 0.2s ease;
+    }
+
+    .hint-text.bday-hint {
+      color: #2f6f9e;
+    }
+
+    .container-wrapper.opening .hint-text {
+      opacity: 0;
+    }
+
+    /* --- CỬA SỔ LÁ THƯ 1 (CAPYBARA) --- */
     .window {
-      width: 320px;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      width: 340px;
+      max-width: 92vw;
       background: #fff7f9;
       border: 2px solid #d99bb0;
       box-shadow: 4px 4px 0 rgba(217, 155, 176, 0.45);
-      border-radius: 6px;
-      overflow: hidden;
+      border-radius: 8px;
       position: relative;
-      z-index: 2;
+      z-index: 10;
+    }
+
+    .window.ready {
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .title-bar {
@@ -67,10 +164,9 @@
     }
 
     .content {
-      padding: 22px 18px 26px;
+      padding: 20px 18px 24px;
       text-align: center;
       position: relative;
-      min-height: 250px;
     }
 
     .hearts-top {
@@ -84,25 +180,21 @@
       font-size: 16px;
       font-weight: bold;
       color: #5c3a46;
-      margin: 0 0 16px;
+      margin: 0 0 14px;
     }
 
-    /* Pixel cat holding a red heart */
-    .pixel-cat {
-      width: 96px;
-      height: 80px;
-      margin: 0 auto 20px;
-      display: grid;
-      grid-template-columns: repeat(12, 8px);
-      grid-template-rows: repeat(10, 8px);
-      justify-content: center;
+    #capyCanvas {
+      display: block;
+      width: 288px;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 72 / 40;
+      margin: 0 auto 18px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border-radius: 6px;
+      background: #e0b97d;
     }
-
-    .px-b { background: #232026; }
-    .px-g { background: #4a4450; }
-    .px-p { background: #f7a8be; }
-    .px-r { background: #e63956; }
-    .px-w { background: #ffffff; }
 
     .btn-row {
       display: flex;
@@ -134,6 +226,9 @@
     }
 
     #noBtn {
+      display: inline-block;
+      visibility: visible;
+      opacity: 1;
       background: #f1e6ea;
       color: #6b3b4c;
       transition: transform 0.08s ease;
@@ -150,74 +245,911 @@
       font-size: 18px;
       color: #d6336c;
     }
+
+    .accepted-msg p {
+      margin: 0;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* --- 2. BỨC THƯ SINH NHẬT (TỪ CONTAINER 2) --- */
+    .bday-envelope-wrap {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      width: 340px;
+      max-width: 92vw;
+      position: relative;
+      z-index: 12;
+      text-align: center;
+    }
+
+    .bday-envelope-wrap.ready {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .bday-top-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.88);
+      color: #4a3b42;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #e5b7c6;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .bday-card-sheet {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #f7cad8;
+      border: 2px solid #e2a4b8;
+      border-radius: 6px;
+      box-shadow: 0 14px 28px rgba(122, 54, 78, 0.22);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .bday-page {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 18px 46px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .bday-page.hidden-page {
+      opacity: 0;
+      transform: scale(0.96);
+      pointer-events: none;
+    }
+
+    #middleFingerCanvas {
+      width: 210px;
+      max-width: 72%;
+      height: auto;
+      aspect-ratio: 48 / 64;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      margin-top: 12px;
+      filter: drop-shadow(0 6px 10px rgba(120, 48, 70, 0.14));
+    }
+
+    .bday-script-title {
+      font-family: "Pacifico", cursive;
+      font-size: 32px;
+      color: #2b2628;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .page-counter {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      font-weight: bold;
+      color: #7d5664;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #6b3b4c;
+      border: 1.5px solid #d498ac;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+      z-index: 4;
+    }
+
+    .nav-arrow-btn.prev-btn {
+      left: 10px;
+    }
+
+    .nav-arrow-btn.next-btn {
+      right: 10px;
+    }
+
+    /* Trang 2: Thiệp chúc mừng sinh nhật */
+    .bday-letter-content {
+      background: rgba(255, 250, 252, 0.92);
+      border: 1.5px dashed #df9db3;
+      border-radius: 8px;
+      padding: 18px 16px;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #563240;
+    }
+
+    .bday-letter-content h3 {
+      font-family: "Pacifico", cursive;
+      font-size: 24px;
+      color: #d6336c;
+      margin: 0 0 10px;
+    }
+
+    .bday-cake-emoji {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .bday-letter-content p {
+      font-size: 13px;
+      line-height: 1.65;
+      margin: 0 0 14px;
+    }
+
+    .bday-sign {
+      font-weight: bold;
+      font-size: 13px;
+      color: #a83860;
+    }
+
+    .bday-tap-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #8c4d63;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -20px;
+      color: #ff4d88;
+      pointer-events: none;
+      animation: floatUp 3s linear forwards;
+      z-index: 100;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-105vh) scale(1.4); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .container-wrapper { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="window">
-    <div class="title-bar">
-      <span>Amber's Letter</span>
-      <div class="win-btns">
-        <span class="win-btn">_</span>
-        <span class="win-btn">□</span>
-        <span class="win-btn">×</span>
+  <div class="stage">
+    <!-- Hàng chứa 2 container isometric -->
+    <div class="containers-row" id="containersRow">
+      <!-- Container 1: Đỏ (Lá thư Capybara) -->
+      <div class="container-wrapper" id="containerBox1" role="button" tabindex="0" aria-label="Mở container thứ nhất">
+        <canvas id="containerCanvas1" class="containerCanvas" width="116" height="96" aria-label="Red Pixel Shipping Container"></canvas>
+        <div class="hint-text">Tap to open ♡</div>
+      </div>
+
+      <!-- Container 2: Xanh (Bức thư sinh nhật) -->
+      <div class="container-wrapper" id="containerBox2" role="button" tabindex="0" aria-label="Mở container thứ hai">
+        <canvas id="containerCanvas2" class="containerCanvas" width="116" height="96" aria-label="Blue Pixel Shipping Container"></canvas>
+        <div class="hint-text bday-hint">Birthday letter 🎂</div>
       </div>
     </div>
 
-    <div class="content" id="cardContent">
-      <div class="hearts-top">♥ ♥ ♥</div>
-      <p class="question">Buy me a Porsche?♡</p>
-
-      <!-- 12x10 Pixel Cat -->
-      <div class="pixel-cat" aria-hidden="true">
-        <!-- Row 1 -->
-        <div></div><div class="px-b"></div><div class="px-b"></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="px-b"></div><div class="px-b"></div><div></div>
-        <!-- Row 2 -->
-        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-g"></div><div class="px-b"></div><div></div>
-        <!-- Row 3 -->
-        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div>
-        <!-- Row 4 -->
-        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div>
-        <!-- Row 5 -->
-        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-w"></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-w"></div><div class="px-b"></div><div class="px-g"></div><div class="px-b"></div><div></div>
-        <!-- Row 6 -->
-        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-p"></div><div class="px-p"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div>
-        <!-- Row 7 -->
-        <div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-r"></div><div class="px-r"></div><div class="px-r"></div><div class="px-r"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div>
-        <!-- Row 8 -->
-        <div></div><div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-r"></div><div class="px-r"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div><div></div>
-        <!-- Row 9 -->
-        <div></div><div></div><div></div><div class="px-b"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-g"></div><div class="px-b"></div><div></div><div></div><div></div>
-        <!-- Row 10 -->
-        <div></div><div></div><div></div><div></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div class="px-b"></div><div></div><div></div><div></div><div></div>
+    <!-- Cửa sổ lá thư 1 -->
+    <div class="window" id="letterWindow">
+      <div class="title-bar">
+        <span>Secret Lover</span>
+        <div class="win-btns">
+          <span class="win-btn">_</span>
+          <span class="win-btn">□</span>
+          <span class="win-btn">×</span>
+        </div>
       </div>
-
-      <div class="btn-row">
-        <button id="yesBtn" type="button">YES</button>
-        <button id="noBtn" type="button">NO</button>
+      <div class="content" id="cardContent">
+        <div class="hearts-top">♥ ♥ ♥</div>
+        <p class="question">Buy me a Porsche?♡</p>
+        <canvas id="capyCanvas" width="72" height="40" aria-label="Capybara"></canvas>
+        <div class="btn-row">
+          <button id="yesBtn" type="button">YES</button>
+          <button id="noBtn" type="button">NO</button>
+        </div>
+      </div>
+      <div class="content accepted-msg" id="acceptedMsg">
+        <div class="hearts-top">♥ ♥ ♥ ♥ ♥</div>
+        <h2>Yay!! ♡</h2>
+        <p>
+          I hope you become super rich<br>
+          Not for you<br>
+          For us!
+        </p>
       </div>
     </div>
 
-    <div class="content accepted-msg" id="acceptedMsg">
-      <div class="hearts-top">♥ ♥ ♥ ♥ ♥</div>
-      <h2>Yay!! ♡</h2>
-      <p>I hope you become super rich my dear/ Not for you/ For us!</p>
+    <!-- Bức thư sinh nhật (từ Container 2) -->
+    <div class="bday-envelope-wrap" id="bdayEnvelope">
+      <div class="bday-top-badge">Card from The best guy</div>
+
+      <div class="bday-card-sheet" id="bdayCardSheet" role="button" tabindex="0" aria-label="Nhấn để xem thiệp chúc mừng sinh nhật">
+        <!-- Trang 1: Ngón giữa + Happy Birthday -->
+        <div class="bday-page" id="bdayPage1">
+          <canvas id="middleFingerCanvas" width="48" height="64" aria-label="Pixel middle finger"></canvas>
+          <div class="bday-script-title">Happy Birthday</div>
+        </div>
+
+        <!-- Trang 2: Thiệp chúc mừng sinh nhật -->
+        <div class="bday-page hidden-page" id="bdayPage2">
+          <div class="bday-letter-content">
+            <div class="bday-cake-emoji">🎂🎉💖</div>
+            <h3>Happy Birthday!</h3>
+            <p>
+              Chúc bạn một tuổi mới thật rực rỡ, nhiều sức khỏe, cười thật nhiều mỗi ngày và mọi ước mơ đều sớm thành hiện thực nhé!
+            </p>
+            <div class="bday-sign">With lots of love ♡</div>
+          </div>
+        </div>
+
+        <button type="button" class="nav-arrow-btn prev-btn" id="prevPageBtn" aria-label="Trang trước">&lt;</button>
+        <button type="button" class="nav-arrow-btn next-btn" id="nextPageBtn" aria-label="Trang tiếp theo">&gt;</button>
+        <div class="page-counter" id="pageCounter">Page 1 of 2</div>
+      </div>
+
+      <div class="bday-tap-hint" id="bdayTapHint">Ấn tiếp vào bức thư để mở thiệp sinh nhật ♡</div>
     </div>
   </div>
 
   <script>
+    const containersRow = document.getElementById("containersRow");
+    const containerBox1 = document.getElementById("containerBox1");
+    const containerCanvas1 = document.getElementById("containerCanvas1");
+    const cCtx1 = containerCanvas1.getContext("2d");
+
+    const containerBox2 = document.getElementById("containerBox2");
+    const containerCanvas2 = document.getElementById("containerCanvas2");
+    const cCtx2 = containerCanvas2.getContext("2d");
+
+    const letterWindow = document.getElementById("letterWindow");
     const noBtn = document.getElementById("noBtn");
     const yesBtn = document.getElementById("yesBtn");
     const cardContent = document.getElementById("cardContent");
     const acceptedMsg = document.getElementById("acceptedMsg");
 
+    const bdayEnvelope = document.getElementById("bdayEnvelope");
+    const bdayCardSheet = document.getElementById("bdayCardSheet");
+    const bdayPage1 = document.getElementById("bdayPage1");
+    const bdayPage2 = document.getElementById("bdayPage2");
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const pageCounter = document.getElementById("pageCounter");
+    const bdayTapHint = document.getElementById("bdayTapHint");
+
+    /* =====================================================
+       1. CONTAINER ISOMETRIC (pixel art vẽ bằng canvas)
+       ===================================================== */
+    const CW = 116, CH = 96;
+    const OX = 20, OY = 36;
+    const UL = 15, VL = 30, H = 38;
+
+    const RED_PALETTE = {
+      outline:   "#14090c",
+      top:       "#fb5560",
+      topLight:  "#ff8d96",
+      topDark:   "#c92b3b",
+      frame:     "#c42838",
+      frameDark: "#5a0f1c",
+      leaf:      "#e5303c",
+      leafBack:  "#9a1a2a",
+      leafEdge:  "#7a1220",
+      sideMain:  "#b8233a",
+      sideRib:   "#6e1220",
+      sideRibHi: "#d03447",
+      sideNotch: "#ee5666",
+      sideRail:  "#7e1527",
+      rodLight:  "#d4deef",
+      rodMid:    "#8d9cb8",
+      rodDark:   "#4a5670"
+    };
+
+    const BLUE_PALETTE = {
+      outline:   "#0b1624",
+      top:       "#5ab4f8",
+      topLight:  "#9cd3ff",
+      topDark:   "#2e7ec2",
+      frame:     "#3484c9",
+      frameDark: "#143759",
+      leaf:      "#4596dc",
+      leafBack:  "#235d91",
+      leafEdge:  "#19446b",
+      sideMain:  "#2d76b8",
+      sideRib:   "#18436b",
+      sideRibHi: "#5da6e8",
+      sideNotch: "#89c5fa",
+      sideRail:  "#1c4c78",
+      rodLight:  "#e2ecf9",
+      rodMid:    "#94a8c4",
+      rodDark:   "#4f627d"
+    };
+
+    function P(u, v, z) {
+      return { x: OX + 2 * u + 2 * v, y: OY + (H - z) + u - v };
+    }
+
+    function px(ctx, x, y, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.round(x), Math.round(y), 1, 1);
+    }
+
+    function line(ctx, x0, y0, x1, y1, color) {
+      x0 = Math.round(x0); y0 = Math.round(y0);
+      x1 = Math.round(x1); y1 = Math.round(y1);
+      const dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);
+      const sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+      let err = dx - dy;
+      while (true) {
+        px(ctx, x0, y0, color);
+        if (x0 === x1 && y0 === y1) break;
+        const e2 = 2 * err;
+        if (e2 > -dy) { err -= dy; x0 += sx; }
+        if (e2 < dx) { err += dx; y0 += sy; }
+      }
+    }
+
+    function fillPoly(ctx, pts, color) {
+      let minY = Infinity, maxY = -Infinity;
+      pts.forEach(p => { minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); });
+      for (let y = Math.ceil(minY); y <= Math.floor(maxY); y++) {
+        const xs = [];
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i], b = pts[(i + 1) % pts.length];
+          if ((a.y <= y && b.y > y) || (b.y <= y && a.y > y)) {
+            xs.push(a.x + (y - a.y) / (b.y - a.y) * (b.x - a.x));
+          }
+        }
+        if (xs.length < 2) continue;
+        const x0 = Math.ceil(Math.min(...xs) - 1e-6);
+        const x1 = Math.floor(Math.max(...xs) + 1e-6);
+        for (let x = x0; x <= x1; x++) px(ctx, x, y, color);
+      }
+    }
+
+    function strokePoly(ctx, pts, color) {
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        line(ctx, a.x, a.y, b.x, b.y, color);
+      }
+    }
+
+    function lerpPt(a, b, t) {
+      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    }
+
+    function drawInterior(ctx, openT) {
+      const zf = 1.5, uw = 1;
+      const zTop = H - 1.5;
+      const glowK = Math.min(1, openT * 1.4);
+      for (let x = OX + 2; x <= OX + 28; x++) {
+        const u0 = (x - OX) / 2;
+        for (let y = 0; y < CH; y++) {
+          const z0 = OY + H + u0 - y;
+          if (u0 < 1 || u0 > 14 || z0 < zf || z0 > zTop) continue;
+          const tFloor = (z0 - zf) / 2;
+          const tWall = u0 - uw;
+          let t, base;
+          if (tWall < tFloor) {
+            t = tWall;
+            base = (Math.floor(t / 3) % 2 === 0) ? [104, 32, 48] : [84, 24, 38];
+          } else {
+            t = tFloor;
+            const uHit = u0 - t;
+            base = (Math.floor(uHit / 2.5) % 2 === 0) ? [70, 20, 31] : [56, 15, 25];
+          }
+          const dark = 1 - Math.min(t / 22, 0.72);
+          let r = base[0] * dark, g = base[1] * dark, b = base[2] * dark;
+          const glow = Math.max(0, 1 - t / 9) * 0.38 * glowK;
+          r += (255 - r) * glow; g += (158 - g) * glow; b += (187 - b) * glow;
+          px(ctx, x, y, `rgb(${r | 0},${g | 0},${b | 0})`);
+        }
+      }
+    }
+
+    function drawLeaf(ctx, COL, hingeU, dir, theta) {
+      const LW = 6.5, zb = 1.5, zt = H - 1.5;
+      const cos = Math.cos(theta), sin = Math.sin(theta);
+      const fu = hingeU + dir * LW * cos;
+      const fv = -LW * sin;
+
+      const hb = P(hingeU, 0, zb), fb = P(fu, fv, zb);
+      const ft = P(fu, fv, zt),    ht = P(hingeU, 0, zt);
+
+      const facing = dir > 0 ? (cos - sin) : (cos + sin);
+      const outside = facing > 0;
+
+      const quad = [hb, fb, ft, ht];
+      fillPoly(ctx, quad, outside ? COL.leaf : COL.leafBack);
+
+      if (outside) {
+        [0.36, 0.72].forEach(s => {
+          const us = hingeU + dir * LW * s * cos;
+          const vs = -LW * s * sin;
+          const bot = P(us, vs, zb + 2.5);
+          const top = P(us, vs, zt - 2.5);
+          line(ctx, bot.x, bot.y, top.x, top.y, COL.rodLight);
+          line(ctx, bot.x + 1, bot.y, top.x + 1, top.y, COL.rodMid);
+          [0.2, 0.5, 0.8].forEach(k => {
+            const q = lerpPt(bot, top, k);
+            px(ctx, q.x - 1, q.y, COL.rodDark);
+            px(ctx, q.x + 2, q.y, COL.rodDark);
+          });
+        });
+      } else {
+        [0.25, 0.75].forEach(k => {
+          const a = lerpPt(hb, ht, k), b = lerpPt(fb, ft, k);
+          line(ctx, a.x, a.y, b.x, b.y, COL.leafEdge);
+        });
+      }
+      strokePoly(ctx, quad, COL.leafEdge);
+    }
+
+    function drawContainerScene(ctx, COL, openT = 0) {
+      ctx.clearRect(0, 0, CW, CH);
+
+      const tL = P(0, 0, H), tB = P(UL, 0, H), tR = P(UL, VL, H), tT = P(0, VL, H);
+      fillPoly(ctx, [tL, tB, tR, tT], COL.top);
+      line(ctx, tL.x + 2, tL.y, tB.x, tB.y - 1, COL.topLight);
+      line(ctx, tB.x + 1, tB.y - 1, tR.x - 2, tR.y - 1, COL.topLight);
+      [[1.5, 1.5], [UL - 1.5, 1.5], [UL - 1.5, VL - 1.5], [1.5, VL - 1.5]].forEach(([u, v]) => {
+        const c = P(u, v, H);
+        ctx.fillStyle = COL.topDark;
+        ctx.fillRect(Math.round(c.x) - 1, Math.round(c.y), 3, 1);
+        ctx.fillRect(Math.round(c.x), Math.round(c.y) - 1, 1, 1);
+      });
+
+      const s0 = P(UL, 0, 0), s1 = P(UL, VL, 0), s2 = P(UL, VL, H), s3 = P(UL, 0, H);
+      fillPoly(ctx, [s0, s1, s2, s3], COL.sideMain);
+      fillPoly(ctx, [P(UL, 0, 0), P(UL, VL, 0), P(UL, VL, 2), P(UL, 0, 2)], COL.sideRail);
+      for (let v = 1.5; v < VL; v += 3) {
+        const top = P(UL, v, H - 3);
+        const bot = P(UL, v, 3);
+        line(ctx, top.x, top.y, bot.x, bot.y, COL.sideRib);
+        line(ctx, top.x + 1, top.y, bot.x + 1, bot.y, COL.sideRibHi);
+        px(ctx, bot.x, bot.y + 1, COL.sideNotch);
+        px(ctx, bot.x + 1, bot.y + 1, COL.sideNotch);
+      }
+
+      const d0 = P(0, 0, 0), d1 = P(UL, 0, 0), d2 = P(UL, 0, H), d3 = P(0, 0, H);
+      fillPoly(ctx, [d0, d1, d2, d3], COL.frame);
+
+      if (openT > 0.02) drawInterior(ctx, openT);
+
+      strokePoly(ctx, [P(1, 0, 1.5), P(14, 0, 1.5), P(14, 0, H - 1.5), P(1, 0, H - 1.5)], COL.frameDark);
+
+      strokePoly(ctx, [tL, tB, tR, tT], COL.outline);
+      strokePoly(ctx, [s0, s1, s2, s3], COL.outline);
+      strokePoly(ctx, [d0, d1, d2, d3], COL.outline);
+
+      const theta = openT * (Math.PI * 0.56);
+      drawLeaf(ctx, COL, 14, -1, theta);
+      drawLeaf(ctx, COL, 1, +1, theta);
+    }
+
+    drawContainerScene(cCtx1, RED_PALETTE, 0);
+    drawContainerScene(cCtx2, BLUE_PALETTE, 0);
+
+    /* ---------- Mở Container 1 -> Lá thư Capybara ---------- */
+    let isOpening = false;
+
+    function revealLetter1() {
+      const cr = containerCanvas1.getBoundingClientRect();
+      const scale = cr.width / CW;
+      const door = P(7.5, 0, H / 2);
+      const doorX = cr.left + door.x * scale;
+      const doorY = cr.top + door.y * scale;
+
+      letterWindow.classList.add("ready");
+      const wr = letterWindow.getBoundingClientRect();
+      const dx = doorX - (wr.left + wr.width / 2);
+      const dy = doorY - (wr.top + wr.height / 2);
+
+      letterWindow.style.transition = "none";
+      letterWindow.style.opacity = "0";
+      letterWindow.style.transform = `translate(${dx}px, ${dy}px) scale(0.1)`;
+      void letterWindow.offsetWidth;
+
+      letterWindow.style.transition =
+        "transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.12), opacity 0.3s ease";
+      letterWindow.style.opacity = "1";
+      letterWindow.style.transform = "translate(0, 0) scale(1)";
+
+      containersRow.classList.add("dimmed");
+      containerBox1.classList.add("leaving");
+
+      setTimeout(() => {
+        containersRow.style.display = "none";
+        letterWindow.style.transition = "none";
+        letterWindow.style.transform = "none";
+        noBtn.style.display = "inline-block";
+        noBtn.style.visibility = "visible";
+        noBtn.style.opacity = "1";
+      }, 900);
+    }
+
+    function openContainer1() {
+      if (isOpening) return;
+      isOpening = true;
+      containerBox1.classList.add("opening");
+
+      const start = performance.now();
+      const duration = 900;
+
+      function step(now) {
+        const rawT = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - rawT, 3);
+        drawContainerScene(cCtx1, RED_PALETTE, eased);
+
+        if (rawT < 1) {
+          requestAnimationFrame(step);
+        } else {
+          setTimeout(revealLetter1, 260);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ---------- Mở Container 2 -> Bức thư sinh nhật ---------- */
+    function revealBdayLetter() {
+      const cr = containerCanvas2.getBoundingClientRect();
+      const scale = cr.width / CW;
+      const door = P(7.5, 0, H / 2);
+      const doorX = cr.left + door.x * scale;
+      const doorY = cr.top + door.y * scale;
+
+      bdayEnvelope.classList.add("ready");
+      const er = bdayEnvelope.getBoundingClientRect();
+      const dx = doorX - (er.left + er.width / 2);
+      const dy = doorY - (er.top + er.height / 2);
+
+      bdayEnvelope.style.transition = "none";
+      bdayEnvelope.style.opacity = "0";
+      bdayEnvelope.style.transform = `translate(${dx}px, ${dy}px) scale(0.12)`;
+      void bdayEnvelope.offsetWidth;
+
+      bdayEnvelope.style.transition =
+        "transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.12), opacity 0.3s ease";
+      bdayEnvelope.style.opacity = "1";
+      bdayEnvelope.style.transform = "translate(0, 0) scale(1)";
+
+      containersRow.classList.add("dimmed");
+      containerBox2.classList.add("leaving");
+
+      setTimeout(() => {
+        containersRow.style.display = "none";
+        bdayEnvelope.style.transition = "none";
+        bdayEnvelope.style.transform = "none";
+      }, 900);
+    }
+
+    function openContainer2() {
+      if (isOpening) return;
+      isOpening = true;
+      containerBox2.classList.add("opening");
+
+      const start = performance.now();
+      const duration = 900;
+
+      function step(now) {
+        const rawT = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - rawT, 3);
+        drawContainerScene(cCtx2, BLUE_PALETTE, eased);
+
+        if (rawT < 1) {
+          requestAnimationFrame(step);
+        } else {
+          setTimeout(revealBdayLetter, 260);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function bindTrigger(el, fn) {
+      el.addEventListener("click", fn);
+      el.addEventListener("touchend", (e) => {
+        e.preventDefault();
+        fn();
+      });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fn();
+        }
+      });
+    }
+
+    bindTrigger(containerBox1, openContainer1);
+    bindTrigger(containerBox2, openContainer2);
+
+    /* =====================================================
+       2. VẼ BÀN TAY PIXEL GIƠ NGÓN GIỮA (TRANG 1 THƯ SINH NHẬT)
+       ===================================================== */
+    const mfCanvas = document.getElementById("middleFingerCanvas");
+    const mfCtx = mfCanvas.getContext("2d");
+
+    function drawMiddleFingerPixelArt() {
+      mfCtx.clearRect(0, 0, 48, 64);
+
+      const outline = "#2d2428";
+      const skin = "#d89c68";
+      const skinShadow = "#bd7f4c";
+      const skinHi = "#e8b382";
+
+      function fillRect(x, y, w, h, color) {
+        mfCtx.fillStyle = color;
+        mfCtx.fillRect(x, y, w, h);
+      }
+
+      // Ngón giữa giơ thẳng lên (x: 20..26, y: 6..34)
+      fillRect(19, 5, 8, 29, outline);
+      fillRect(20, 6, 6, 28, skin);
+      fillRect(20, 6, 2, 28, skinHi);
+      fillRect(25, 6, 1, 28, skinShadow);
+      // Khớp ngón giữa
+      fillRect(20, 15, 6, 1, skinShadow);
+      fillRect(20, 24, 6, 1, skinShadow);
+
+      // Các ngón gập vào lòng bàn tay (trái: 12..19, phải: 27..34)
+      const curledFingers = [
+        { x: 12, y: 24, w: 7, h: 7 },
+        { x: 12, y: 31, w: 7, h: 7 },
+        { x: 27, y: 24, w: 7, h: 7 },
+        { x: 27, y: 31, w: 7, h: 7 }
+      ];
+      curledFingers.forEach(f => {
+        fillRect(f.x - 1, f.y - 1, f.w + 2, f.h + 2, outline);
+        fillRect(f.x, f.y, f.w, f.h, skin);
+        fillRect(f.x, f.y, f.w, 2, skinHi);
+        fillRect(f.x, f.y + f.h - 2, f.w, 2, skinShadow);
+      });
+
+      // Lòng bàn tay + cổ tay
+      fillRect(13, 36, 21, 18, outline);
+      fillRect(14, 37, 19, 16, skin);
+      fillRect(14, 37, 3, 16, skinHi);
+      fillRect(30, 37, 3, 16, skinShadow);
+
+      // Ngón cái vắt ngang phía trước
+      fillRect(16, 39, 13, 7, outline);
+      fillRect(17, 40, 11, 5, skin);
+      fillRect(17, 40, 11, 1, skinHi);
+      fillRect(17, 44, 11, 1, skinShadow);
+    }
+
+    drawMiddleFingerPixelArt();
+
+    /* =====================================================
+       3. CHUYỂN TRANG THƯ SINH NHẬT (TRANG 1 -> TRANG 2)
+       ===================================================== */
+    let currentBdayPage = 1;
+
+    function setBdayPage(pageNum) {
+      currentBdayPage = pageNum === 2 ? 2 : 1;
+      if (currentBdayPage === 2) {
+        bdayPage1.classList.add("hidden-page");
+        bdayPage2.classList.remove("hidden-page");
+        pageCounter.textContent = "Page 2 of 2";
+        bdayTapHint.textContent = "Nhấn lại để quay về trang 1 hoặc dùng nút < >";
+        launchHearts();
+      } else {
+        bdayPage2.classList.add("hidden-page");
+        bdayPage1.classList.remove("hidden-page");
+        pageCounter.textContent = "Page 1 of 2";
+        bdayTapHint.textContent = "Ấn tiếp vào bức thư để mở thiệp sinh nhật ♡";
+      }
+    }
+
+    bdayCardSheet.addEventListener("click", () => {
+      setBdayPage(currentBdayPage === 1 ? 2 : 1);
+    });
+
+    bdayCardSheet.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setBdayPage(currentBdayPage === 1 ? 2 : 1);
+      }
+    });
+
+    nextPageBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setBdayPage(2);
+    });
+
+    prevPageBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setBdayPage(1);
+    });
+
+    /* =====================================================
+       4. CAPYBARA CHUYỂN ĐỘNG NHẤP NHÔ TRONG NƯỚC
+       ===================================================== */
+    const canvas = document.getElementById("capyCanvas");
+    const ctx = canvas.getContext("2d");
+    const CAPY_W = 72, CAPY_H = 40;
+
+    const C = {
+      sand:      "#e0b97d",
+      pool:      "#5ec8d4",
+      poolRing:  "#53bfd0",
+      foam:      "#a6ece4",
+      ripple:    "#8fdde6",
+      rockLight: "#8a9697",
+      rockMid:   "#7b8788",
+      rockDark:  "#66716f",
+      fur:       "#a98a70",
+      ear:       "#c9a597",
+      snout:     "#917060",
+      face:      "#4a3328",
+      orange:    "#f58a2a",
+      orangeHi:  "#ffa24d",
+      stem:      "#6b4a22"
+    };
+
+    function cpx(x, y, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, 1, 1);
+    }
+
+    function fillShape(inside, color, x0, y0, x1, y1) {
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          if (inside(x + 0.5, y + 0.5)) cpx(x, y, color);
+        }
+      }
+    }
+
+    function ellipse(cx, cy, rx, ry, color) {
+      fillShape(
+        (x, y) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1,
+        color,
+        Math.floor(cx - rx), Math.floor(cy - ry), Math.ceil(cx + rx), Math.ceil(cy + ry)
+      );
+    }
+
+    function polygon(pts, color) {
+      const inside = (x, y) => {
+        let c = false;
+        for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+          const [xi, yi] = pts[i], [xj, yj] = pts[j];
+          if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+        }
+        return c;
+      };
+      fillShape(inside, color, 0, 0, CAPY_W - 1, CAPY_H - 1);
+    }
+
+    function drawPool() {
+      fillShape(
+        (x, y) => x >= 6 && x <= 66 && y >= 8 + ((x - 36) / 30) ** 2 * 1.2 && y <= 34.5,
+        C.pool, 5, 6, 67, 35
+      );
+    }
+
+    function drawRocks() {
+      polygon([[4, 11], [7, 5], [13, 4], [14, 10], [8, 12]], C.rockMid);
+      polygon([[4, 11], [6, 7], [8, 7], [8, 12]], C.rockDark);
+      polygon([[12, 6], [16, 6], [16, 10], [12, 11]], C.rockLight);
+      polygon([[53, 8], [58, 3], [63, 5], [63, 11], [57, 12]], C.rockDark);
+      polygon([[61, 2], [65, 3], [67, 6], [63, 7], [61, 5]], C.rockLight);
+      polygon([[63, 7], [67, 6], [69, 10], [67, 12], [63, 11]], C.rockMid);
+    }
+
+    function drawFoam() {
+      ellipse(34.8, 18.2, 12.5, 5.3, C.foam);
+      ellipse(27, 19.6, 4, 2.4, C.foam);
+      ellipse(44, 16.8, 4, 2.4, C.foam);
+      ellipse(35.5, 17.6, 9.4, 3.7, C.poolRing);
+    }
+
+    const rippleSets = [
+      [[14, 20], [15, 20], [52, 25], [53, 25], [24, 29], [25, 29], [48, 30], [49, 30]],
+      [[16, 21], [17, 21], [50, 26], [51, 26], [26, 30], [27, 30], [46, 29], [47, 29]]
+    ];
+    function drawRipples(k) {
+      rippleSets[k].forEach(([x, y]) => cpx(x, y, C.ripple));
+    }
+
+    function drawCapy(bob) {
+      fillShape((x, y) => {
+        const y2 = y - bob;
+        if (y2 < 5) return false;
+        let hw = 3 + (y2 - 5) * 0.41;
+        if (y2 < 6.5) hw -= (6.5 - y2) * 0.9;
+        const d = Math.abs(x - 35.5);
+        const bottom = 19.8 - 2.1 * (d / 8.2) ** 2;
+        return d <= hw && y <= bottom;
+      }, C.fur, 25, 4, 46, 21);
+
+      const earRows = [
+        [3, [32], []],
+        [4, [31, 32], [32]],
+        [5, [31, 32, 33], [32]],
+        [6, [31, 32, 33], []]
+      ];
+      earRows.forEach(([ry, xs, pink]) => {
+        xs.forEach(x => {
+          const col = pink.includes(x) ? C.ear : C.fur;
+          cpx(x, ry + bob, col);
+          cpx(70 - x, ry + bob, col);
+        });
+      });
+
+      const snoutRows = [
+        [10, 34, 36], [11, 33, 37], [12, 33, 37], [13, 33, 37],
+        [14, 34, 36], [15, 34, 36], [16, 35, 35]
+      ];
+      snoutRows.forEach(([ry, a, b]) => {
+        for (let x = a; x <= b; x++) cpx(x, ry + bob, C.snout);
+      });
+
+      [[34, 11], [36, 11], [35, 12], [35, 13], [35, 14], [35, 15]]
+        .forEach(([x, y]) => cpx(x, y + bob, C.face));
+
+      [[30, 8], [31, 9], [32, 9]].forEach(([x, y]) => {
+        cpx(x, y + bob, C.face);
+        cpx(70 - x, y + bob, C.face);
+      });
+
+      ellipse(35.5, 3.9 + bob, 1.9, 1.7, C.orange);
+      cpx(34, 3 + bob, C.orangeHi);
+      cpx(35, 1 + bob, C.stem);
+    }
+
+    let frame = 0;
+    function renderCapy() {
+      ctx.clearRect(0, 0, CAPY_W, CAPY_H);
+      ctx.fillStyle = C.sand;
+      ctx.fillRect(0, 0, CAPY_W, CAPY_H);
+      const k = frame % 2;
+      drawPool();
+      drawRocks();
+      drawFoam();
+      drawRipples(k);
+      drawCapy(k);
+      frame++;
+    }
+
+    renderCapy();
+    setInterval(renderCapy, 450);
+
+    /* =====================================================
+       5. NÚT NO CHẠY TRỐN & NÚT YES HIỆN LỜI NHẮN
+       ===================================================== */
     function dodgeButton() {
-      const pad = 20;
-      const maxX = Math.max(pad, window.innerWidth - noBtn.offsetWidth - pad);
-      const maxY = Math.max(pad, window.innerHeight - noBtn.offsetHeight - pad);
+      const pad = 24;
+      const btnWidth = noBtn.offsetWidth || 70;
+      const btnHeight = noBtn.offsetHeight || 38;
+      const maxX = Math.max(pad, window.innerWidth - btnWidth - pad);
+      const maxY = Math.max(pad, window.innerHeight - btnHeight - pad);
+      const rangeX = Math.max(1, maxX - pad);
+      const rangeY = Math.max(1, maxY - pad);
+      const randomX = Math.floor(Math.random() * rangeX) + pad;
+      const randomY = Math.floor(Math.random() * rangeY) + pad;
 
-      const randomX = Math.floor(Math.random() * (maxX - pad)) + pad;
-      const randomY = Math.floor(Math.random() * (maxY - pad)) + pad;
-
+      noBtn.style.display = "inline-block";
+      noBtn.style.visibility = "visible";
+      noBtn.style.opacity = "1";
       noBtn.style.position = "fixed";
       noBtn.style.left = `${randomX}px`;
       noBtn.style.top = `${randomY}px`;
@@ -228,13 +1160,28 @@
     noBtn.addEventListener("touchstart", (e) => {
       e.preventDefault();
       dodgeButton();
-    });
+    }, { passive: false });
 
     yesBtn.addEventListener("click", () => {
       noBtn.style.display = "none";
       cardContent.style.display = "none";
       acceptedMsg.style.display = "block";
+      launchHearts();
     });
+
+    function launchHearts() {
+      for (let i = 0; i < 28; i++) {
+        setTimeout(() => {
+          const heart = document.createElement("div");
+          heart.className = "floating-heart";
+          heart.textContent = "♥";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = (14 + Math.random() * 16) + "px";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 90);
+      }
+    }
   </script>
 </body>
 </html>

@@ -484,7 +484,7 @@
     #bdayPage2 .bday-letter-content {
       border: none;
       border-radius: 0;
-      padding: 16px 50px 44px;
+      padding: 16px 26px 44px;
     }
 
     .bday-prince {
@@ -581,7 +581,6 @@
 
         <button type="button" class="nav-arrow-btn prev-btn" id="prevPageBtn" aria-label="Trang trước">&lt;</button>
         <button type="button" class="nav-arrow-btn next-btn" id="nextPageBtn" aria-label="Trang tiếp theo">&gt;</button>
-        <div class="page-counter" id="pageCounter">Page 1 of 2</div>
       </div>
 
       <div class="bday-back-row">
@@ -613,7 +612,6 @@
     const bdayPage2 = document.getElementById("bdayPage2");
     const prevPageBtn = document.getElementById("prevPageBtn");
     const nextPageBtn = document.getElementById("nextPageBtn");
-    const pageCounter = document.getElementById("pageCounter");
     const bdayBackBtn = document.getElementById("bdayBackBtn");
     const confettiCanvas = document.getElementById("confettiCanvas");
 
@@ -1166,14 +1164,12 @@
       if (currentBdayPage === 2) {
         bdayPage1.classList.add("hidden-page");
         bdayPage2.classList.remove("hidden-page");
-        pageCounter.textContent = "Page 2 of 2";
         confettiActive = false;
         if (confettiCanvas) confettiCanvas.classList.add("hidden");
         if (bdayBackBtn) bdayBackBtn.hidden = false;
       } else {
         bdayPage2.classList.add("hidden-page");
         bdayPage1.classList.remove("hidden-page");
-        pageCounter.textContent = "Page 1 of 2";
         if (confettiCanvas) confettiCanvas.classList.remove("hidden");
         confettiActive = true;
         renderConfetti();

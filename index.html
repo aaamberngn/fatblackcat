@@ -488,6 +488,27 @@
       100% { transform: translate(0, -140vh) rotate(0deg); }
     }
 
+	  /* Trang 2: lá thư phủ kín toàn bộ thiệp */
+    #bdayPage2 {
+      padding: 0;
+    }
+
+    #bdayPage2 .bday-letter-content {
+      border: none;
+      border-radius: 0;
+      padding: 16px 50px 44px;
+    }
+
+    .bday-prince {
+      display: block;
+      width: 186px;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 62 / 54;
+      margin: 0 0 10px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
     @media (prefers-reduced-motion: reduce) {
       .container-wrapper { animation: none; }
     }
@@ -558,7 +579,7 @@
         <!-- Trang 2: Thiệp chúc mừng sinh nhật -->
         <div class="bday-page hidden-page" id="bdayPage2">
           <div class="bday-letter-content">
-            <div class="bday-cake-emoji">🎂🎉💖</div>
+            <canvas class="prince-canvas bday-prince" width="62" height="54"></canvas>
             <h3>Happy Birthday!</h3>
             <p>
               Damn, you old ash today💀<br>

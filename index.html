@@ -425,7 +425,7 @@
 
     .bday-letter-content h3 {
       font-family: "Pacifico", cursive;
-      font-size: 24px;
+      font-size: 18px;
       color: #000000;
       margin: 0 0 10px;
     }
@@ -1367,6 +1367,133 @@
     renderCapy();
     setInterval(renderCapy, 450);
 
+	     /* =====================================================
+       6B. HOÀNG TỬ BÉ + CON CÁO (TRANG 2 THIỆP SINH NHẬT)
+       ===================================================== */
+    const lpContexts = Array.from(document.querySelectorAll(".prince-canvas")).map(cv => cv.getContext("2d"));
+    const LP_W = 62, LP_H = 54;
+
+    const LP_COLORS = {
+      K: "#362925",
+      Y: "#f9d65d",
+      L: "#fae077",
+      S: "#f6c237",
+      O: "#f78a51",
+      a: "#f4ab59",
+      u: "#e1a84c",
+      s: "#dd9149",
+      y: "#bd8850",
+      b: "#a16b4a",
+      g: "#cbcaaa",
+      G: "#a0a864",
+      c: "#f6e9d2",
+      P: "#f7d7c8"
+    };
+
+    const LP_ROWS = [
+      "..............................................................",
+      "............................................K.................",
+      "............................................K.................",
+      "...................KKKK....................KYK................",
+      "...................KYYYK.KKK.............KKYYYKK..............",
+      ".................KKKKYYYKYYK...............KYK................",
+      ".............KKKKYYYYYYYYYYyKK..............K.................",
+      ".............KYYYYYyYYYYYYYYyYK.............K.................",
+      "..............KKYYYYyYYYYYYYYYYK..............................",
+      "..............KYYYYyyYYYYYYYYYYYK.............................",
+      ".............KYYYYYYYYyYYYYYYYyYK....................K........",
+      "............KYYYYYYYYYYYYYYyYYYK....K...............KYK.......",
+      "...........KYYYYyYYYYYYYYYYYyYYYK...KK.........KK.KKYYYKK.....",
+      "............KKyYYYYYYYYYYYYYYyYYyK.KbbK.......KbK...KYK.......",
+      ".............KYYYyYYYYYYYYyYYYyYyK.KbbbK.....KbbK....K........",
+      "............KYYYyYYyYYYYYYYyYYyyyK.KbbOK....KObbK.............",
+      "............KKyyYYYyYYYYYYYyYyyyK..KbOOOK..KOOObK.............",
+      ".............KKyyYYyyYYYyYYyYyyKK..KbOOOKKKKOOOOK.............",
+      ".............KPKyyYyyyYyyYYyyyKPK..KbOOOOOOOOOOOK.............",
+      ".............KPKyyyyyyYyyYyyyyKPK..KOOOOOOOOOOOOK.............",
+      "..............KKKyyyyyyyyyyyyKKK...KOOOOOOOOOOOK..............",
+      ".................KyKyyyyyyKyK.....KOOOOOOOOOOOOOK......KKKKK..",
+      "..................KKKKKKKKKK......KOOOOOOOOOOOOOK....KKccccK..",
+      ".................KSSSSSSSSSsK....KccOOOOOOOOOOOOOK..KcccccK...",
+      ".................KSSSssSSSSsK....KKccOOOOOOOOOcccK.KcccccK....",
+      "................KKKSSSSSSSsKKK....KKcccOOOOOcccKK.KKcccccK....",
+      "................KSsKKKKKKKKGgK......KKccOOOccKK...KcccccccK...",
+      "..............KKSSsKGGGGGGGgggK.......KOOOOOK.....KccccOccK...",
+      ".......KKKKKKKSSSsKGGgggggggGgK.......KOOOOOK....KcOOcOOOcOK..",
+      ".....KKSSSSSSSSSsKKGgggGggggKggK.....KOOOOOOOK...KOOOOOOOOOK..",
+      "....KSSSSSSSSSSsKGKGgggGggggKggK....KKOOOOOOOK...KOOOOOOOOOK..",
+      "..KKSSSSSSOSSsKKGGKggggGggggKggK....KOOOOOOOOOK..KOOOOOOOObK..",
+      "KKSSSSSSSssKKK.KKGKGgggGggggKGKK....KOOOOOOOOOK.KOOOOOOOOObK..",
+      "KSSSSSSSsKKK..KGKKKKKKKKKKKKKKKgK..KOOOOOOOOOOKKKOOOOOOOObbK..",
+      "KKSsSSsSKK....KGggKSSSSSSSSSKgggK..KOOOOOOOOObKKOOOOOOOObbK...",
+      "..KKSssK......KGgggKKKKKKKKKgggGK..KOOOOOOOObKOOOOOOOOObbK....",
+      "...KKKK........KGGGgggggggggGGGKKKKKbbOOOOOKKOOOOOOOOObbbK....",
+      "................KKGGgggGGGGGGKKauuaaKbbbbbOOOOOOOObbbbbKK.....",
+      "...............KKKKKKKKKKKKKKaauLLLauKKKKKKOObbbbbbbbKK.......",
+      ".............KKKKaauuaaaauaaauLLLLLuLLaaaaaKKKKKKKKKK.........",
+      "...........KKKuuaLLLLLLLKKKLLLLLLLLLLLLLLLaauuKKKK............",
+      ".........KKuaauLLLLLLLLKaaaLLLLLLLLLLLLLLKKKKLLaaKK...........",
+      "........KuuaLLLLLLLLLLLLLLLLLLLLLLLLLLLLKaaaaKLLLuuKK.........",
+      ".......KaauLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLKuuaaKLLLLuKK........",
+      "......KKuaLLKKKKLLLLLLLLLLLLLLLKKKKLLLLLLLKuuuKLLLLaaaK.......",
+      ".....KKaaLLKaaaaKLLLLLLLLLLLLKKaaaaKKLLLLLLKKKLLLLLLauuK......",
+      "....KKuaLLKaauuaKLLLLLLLLLLLKaauuuuaaKLLLLLLLLLLLLLLLuuKK.....",
+      "....KuaLLKaaauuKLLLLLLLLLLLLKauuuuuuuKLLLLLLLLLLLLLLLLaaK.....",
+      "...KuaLLLKauaaKLLLLLLLLLLLLLKauuuuuuuKLLLLLLLLLLLLLLLLLauK....",
+      "..KauuLLLLKKKKLLLLLLLLLLLLLLLKKuuuuuKLLLLLLLLLLLLLLKKLLuuuK...",
+      "..KaaaLLLLLLLLLLLLLLLKLLLLLLLLLLLLLLLLLLLLLLLLLLLLKaaKLuuaK...",
+      ".KuuaauLLaLLLLLLLLLKKaKLLLLLLLLLLLLLLLLLLLLLLLLLLKuuuaKuauaK..",
+      ".KauaaauLLLLLLLLLLKauuaKLLLLLLLLLLLLLLLLLLLLLLLLLKauuuKaauuK..",
+      ".............................................................."
+    ];
+
+    const LP_STAR_BOXES = [
+      { c0: 42, c1: 48, r0: 2, r1: 8, cells: [] },
+      { c0: 52, c1: 56, r0: 11, r1: 15, cells: [] }
+    ];
+
+    const lpSprite = document.createElement("canvas");
+    lpSprite.width = LP_W;
+    lpSprite.height = LP_H;
+    (function lpBuildSprite() {
+      const g = lpSprite.getContext("2d");
+      for (let r = 1; r <= LP_H; r++) {
+        for (let c = 1; c <= LP_W; c++) {
+          const ch = LP_ROWS[r - 1][c - 1];
+          if (ch === ".") continue;
+          const star = LP_STAR_BOXES.find(s => c >= s.c0 && c <= s.c1 && r >= s.r0 && r <= s.r1);
+          if (star) {
+            star.cells.push([c, r, ch]);
+          } else {
+            g.fillStyle = LP_COLORS[ch];
+            g.fillRect(c - 1, r - 1, 1, 1);
+          }
+        }
+      }
+    })();
+
+    let lpFrame = 0;
+    function renderLittlePrince() {
+      lpContexts.forEach(ctx => {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, LP_W, LP_H);
+        ctx.drawImage(lpSprite, 0, 0);
+
+        LP_STAR_BOXES.forEach((star, i) => {
+          const phase = Math.floor(lpFrame / 2) + i;
+          const dy = phase % 2 === 0 ? 0 : -1;
+          const bright = Math.floor(lpFrame / 3 + i * 2) % 2 === 0;
+          star.cells.forEach(([c, r, ch]) => {
+            ctx.fillStyle = ch === "Y" ? (bright ? "#fff3b0" : LP_COLORS.Y) : LP_COLORS[ch];
+            ctx.fillRect(c - 1, r - 1 + dy, 1, 1);
+          });
+        });
+      });
+      lpFrame++;
+    }
+
+    renderLittlePrince();
+    setInterval(renderLittlePrince, 300);
     /* =====================================================
        7. NÚT NO CHẠY TRỐN & NÚT YES HIỆN LỜI NHẮN
        ===================================================== */
